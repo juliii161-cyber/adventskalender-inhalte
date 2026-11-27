@@ -1,31 +1,132 @@
 {
-  "_hinweis_fuer_julian": "Das ist die Datei, die die App bei jedem Start laedt. Aenderungen hier erscheinen in der App, ohne dass sie neu installiert werden muss. Felder pro Tag: tag, titel, text, art, bild_url, audio_url, link, hinweis, datum_uebergabe - alles ausser tag ist optional. art ist eines von: digital, versteckt, mitbringen.",
+  "_hinweis_fuer_julian": "Das ist die Datei, die die App bei jedem Start laedt. Aenderungen hier erscheinen in der App, ohne dass sie neu installiert werden muss. Am einfachsten ueber die Tuerchen-Werkstatt bearbeiten, siehe README.",
   "version": 1,
-  "aktualisiert": "2026-11-25",
+  "aktualisiert": "2026-11-27",
   "tuerchen": [
-    { "tag": 1, "titel": "Freundschaftsarmband", "art": "versteckt" },
-    { "tag": 2, "titel": "Puma-Tanga", "art": "versteckt" },
-    { "tag": 3, "titel": "Kopfhoerer", "art": "versteckt" },
-    { "tag": 4, "titel": "Lesezeichen", "art": "versteckt" },
-    { "tag": 5, "titel": "Naehauftrag Hose", "art": "mitbringen" },
-    { "tag": 6, "titel": "Lebkuchenherz \"Guter Bua\"", "art": "versteckt" },
-    { "tag": 7, "titel": "Puma-Tanga", "art": "versteckt" },
-    { "tag": 8, "titel": "Schmuckhalterung", "art": "versteckt" },
-    { "tag": 9, "titel": "Emotionale Landkarte und Trockenblumen", "art": "mitbringen" },
-    { "tag": 10, "titel": "Sauna und Bademantel altrosa", "art": "mitbringen" },
-    { "tag": 11, "titel": "Kunstworkshop", "art": "mitbringen" },
-    { "tag": 12, "titel": "Bowl mit Wollknaeuel", "art": "versteckt" },
-    { "tag": 13, "titel": "Puma-Tanga", "art": "versteckt" },
-    { "tag": 14, "titel": "Gedicht", "art": "digital" },
-    { "tag": 15, "titel": "Blutspenden zusammen", "art": "mitbringen" },
-    { "tag": 16, "titel": "Powerbank", "art": "versteckt" },
-    { "tag": 17, "titel": "Playlist und Lieblingschips", "art": "digital" },
-    { "tag": 18, "titel": "Weihnachtsmarkt-Date", "art": "mitbringen" },
-    { "tag": 19, "titel": "Fruehstueck ans Bett", "art": "mitbringen" },
-    { "tag": 20, "titel": "Fitnessuhr", "art": "versteckt" },
-    { "tag": 21, "titel": "Namen an der Wand", "art": "versteckt" },
-    { "tag": 22, "titel": "Ich koche fuer dich", "art": "mitbringen" },
-    { "tag": 23, "titel": "Mein Lied", "art": "digital" },
-    { "tag": 24, "titel": "Herzschlag-Bild und Tauchkurs", "art": "digital" }
+    {
+      "tag": 1,
+      "titel": "Freundschaftsarmband",
+      "art": "versteckt"
+    },
+    {
+      "tag": 2,
+      "titel": "Weihnachtsmarkt-Date",
+      "art": "mitbringen",
+      "mitfinanziert_von": "Mama Lucia"
+    },
+    {
+      "tag": 3,
+      "titel": "Korb reparieren",
+      "art": "mitbringen"
+    },
+    {
+      "tag": 4,
+      "titel": "Puma-Tanga 1",
+      "art": "versteckt",
+      "mitfinanziert_von": "Mom"
+    },
+    {
+      "tag": 5,
+      "titel": "Ich koche für dich",
+      "art": "mitbringen"
+    },
+    {
+      "tag": 6,
+      "titel": "Powerbank",
+      "art": "versteckt"
+    },
+    {
+      "tag": 7,
+      "titel": "Blumenstrauß",
+      "art": "mitbringen"
+    },
+    {
+      "tag": 8,
+      "titel": "Lesezeichen",
+      "art": "versteckt"
+    },
+    {
+      "tag": 9,
+      "titel": "Emotionale Landkarte (Collage)",
+      "art": "mitbringen"
+    },
+    {
+      "tag": 10,
+      "titel": "Bademantel altrosa",
+      "art": "versteckt",
+      "noch_etwas": "Und da ist noch etwas: Sauna",
+      "mitfinanziert_von": "Mom"
+    },
+    {
+      "tag": 11,
+      "titel": "Namen an der Wand",
+      "art": "mitbringen"
+    },
+    {
+      "tag": 12,
+      "titel": "Frühstück ans Bett",
+      "art": "mitbringen"
+    },
+    {
+      "tag": 13,
+      "titel": "Kopfhörer",
+      "art": "versteckt"
+    },
+    {
+      "tag": 14,
+      "titel": "Puma-Tanga 2",
+      "art": "versteckt",
+      "mitfinanziert_von": "Mom"
+    },
+    {
+      "tag": 15,
+      "titel": "Gedicht",
+      "art": "digital"
+    },
+    {
+      "tag": 16,
+      "titel": "Bowl",
+      "art": "versteckt"
+    },
+    {
+      "tag": 17,
+      "titel": "Lebkuchenherz „Guter Bua“",
+      "art": "versteckt"
+    },
+    {
+      "tag": 18,
+      "art": "digital"
+    },
+    {
+      "tag": 19,
+      "titel": "Lieblingschips",
+      "art": "versteckt"
+    },
+    {
+      "tag": 20,
+      "titel": "Fitnessuhr",
+      "art": "versteckt"
+    },
+    {
+      "tag": 21,
+      "titel": "Dein Lied",
+      "art": "digital"
+    },
+    {
+      "tag": 22,
+      "titel": "Nähauftrag (Hose)",
+      "art": "mitbringen"
+    },
+    {
+      "tag": 23,
+      "titel": "Schmuckhalterung",
+      "art": "versteckt"
+    },
+    {
+      "tag": 24,
+      "titel": "Herzschlag-Bild",
+      "art": "mitbringen",
+      "noch_etwas": "Und da ist noch etwas: Kunstworkshop"
+    }
   ]
 }
