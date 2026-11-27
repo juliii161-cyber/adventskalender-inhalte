@@ -1,17 +1,20 @@
 {
-  "_hinweis_fuer_julian": "Das ist die Datei, die die App bei jedem Start laedt. Aenderungen hier erscheinen in der App, ohne dass sie neu installiert werden muss. Am einfachsten ueber die Tuerchen-Werkstatt bearbeiten, siehe README.",
+  "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
   "aktualisiert": "2026-11-27",
   "tuerchen": [
     {
       "tag": 1,
       "titel": "Freundschaftsarmband",
-      "art": "versteckt"
+      "art": "versteckt",
+      "erinnerung": "Wo wir stadion waren wars schön",
+      "lied_link": "https://open.spotify.com/intl-de/track/1a5cMbltNrlb1Rb9sRLykO?si=b74c56b76b9742fe"
     },
     {
       "tag": 2,
       "titel": "Weihnachtsmarkt-Date",
-      "art": "mitbringen",
+      "art": "digital",
+      "text": "yo lass wihnachtsmarkt",
       "mitfinanziert_von": "Mama Lucia"
     },
     {
