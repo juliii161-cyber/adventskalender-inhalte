@@ -59,13 +59,29 @@ Platzhalter.
 
 ### Die Reihenfolge im Tuerchen
 
-1. **`erinnerung`** - eine Erinnerung, oder etwas, das du an ihr magst.
+Kathi tippt das Tuerchen an und bekommt es in **drei Schritten**:
+
+**Schritt 1 - das Persoenliche**
+
+1. **Das Lied** - `lied_link` und `lied_warum`. Der Knopf "Anhoeren"
+   oeffnet Kathis Spotify-App. Steht zuerst, damit sie Play druecken und
+   dann lesen kann, waehrend die Musik laeuft.
+2. **`erinnerung`** - eine Erinnerung, oder etwas, das du an ihr magst.
    Ueberschrift in der App: "FUER DICH"
-2. **Das Lied** - `lied_link` und `lied_warum`. Der Knopf "Anhoeren"
-   oeffnet Kathis Spotify-App.
-3. Trennlinie
-4. **Das Geschenk** - Titel, Text, Bild, Hinweis, Datum, `noch_etwas`
-5. **`mitfinanziert_von`** - mit einem Kreis pro Person
+
+Darunter ein Knopf: **"Und jetzt dein Geschenk"**
+
+**Schritt 2 - die Animation.** Rubbeln, aufreissen, Schleife ziehen. Das
+Lied laeuft dabei weiter.
+
+**Schritt 3 - das Geschenk**
+
+3. Titel, Text, Bild, Hinweis, Datum, `noch_etwas`
+4. **`mitfinanziert_von`** - mit einem Kreis pro Person
+
+Beim Nachlesen steht alles auf einer Seite, ohne Animation.
+
+Ein Tag **ohne** Lied und Text springt gleich zur Animation.
 
 ```json
 { "tag": 16, "titel": "Powerbank", "art": "versteckt",
