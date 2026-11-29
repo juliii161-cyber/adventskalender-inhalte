@@ -8,14 +8,33 @@ GitHub Pages ausgeliefert; die App laedt `content.json` bei jedem Start neu.
 <https://claude.ai/artifact/LPPcpgF112qsawmimtfXCJ>
 
 Dort stehen alle 24 Tuerchen als Kalender, mit Vorschau, wie es bei Kathi
-aussieht. Ausfuellen, oben **JSON kopieren**, hier in `content.json`
-einsetzen, **Commit changes**. Kein JSON von Hand.
+aussieht. Ausfuellen und unten auf **Auf GitHub speichern** druecken -
+die Werkstatt schreibt `content.json` selbst in dieses Repo. Kein JSON von
+Hand, kein Kopieren.
+
+Dafuer braucht die Werkstatt einmalig einen **Fine-grained Token** mit
+`Contents: Read and write`, und zwar **nur auf dieses Repo**. Wie man ihn
+anlegt, steht in der Werkstatt unter "Wie ich den Schluessel anlege". Er
+liegt allein im localStorage des Browsers - nicht in diesem Repo, nicht im
+Seitencode, nicht in einem Commit.
+
+**Bilder und Tonaufnahmen** laedt die Werkstatt genauso hoch: beim
+jeweiligen Feld auf "Datei auswaehlen", fertig. Der Dateiname traegt sich
+selbst ein, grosse Bilder werden vorher verkleinert.
+
+Die Notloesung bleibt: Text kopieren und hier im GitHub-Editor einsetzen.
 
 ## Wie es benutzt wird
 
-Aenderungen an `content.json` sind nach dem Push sofort in der App sichtbar,
-sobald sie neu gestartet oder aus dem Hintergrund geholt wird. Die App muss
-dafuer **nicht** neu installiert werden.
+Nach dem Speichern braucht GitHub Pages **etwa eine Minute**, bis die neue
+Datei ausgeliefert wird. Danach ist sie in der App sichtbar, sobald diese
+neu gestartet oder aus dem Hintergrund geholt wird. Die App muss dafuer
+**nicht** neu installiert werden.
+
+Die App holt die Datei bei jedem Start und bei jeder Rueckkehr neu, und
+zwar ausdruecklich **an jedem Zwischenspeicher vorbei**. Welcher Stand
+geladen ist, steht in der App unter Einstellungen -> "Stand der Inhalte"
+(dort erscheint das Feld `aktualisiert`).
 
 Hat das Handy kein Netz, zeigt die App den letzten gespeicherten Stand.
 
@@ -61,27 +80,31 @@ Platzhalter.
 
 Kathi tippt das Tuerchen an und bekommt es in **drei Schritten**:
 
-**Schritt 1 - das Persoenliche**
+**Schritt 1 - die Animation.** Rubbeln, aufreissen, Schleife ziehen.
 
-1. **Das Lied** - `lied_link` und `lied_warum`. Der Knopf "Anhoeren"
-   oeffnet Kathis Spotify-App. Steht zuerst, damit sie Play druecken und
-   dann lesen kann, waehrend die Musik laeuft.
-2. **`erinnerung`** - eine Erinnerung, oder etwas, das du an ihr magst.
+**Schritt 2 - das Geschenk**
+
+1. Titel, Text, Bild, `hinweis`, `datum_uebergabe`, `noch_etwas`
+2. **`mitfinanziert_von`** - mit einem kleinen runden Bild pro Person
+
+Darunter ein Knopf. Was darauf steht, haengt von der `art` ab:
+
+| `art` | auf dem Knopf |
+|---|---|
+| `mitbringen` | Zur Entschaedigung noch ein Lied |
+| sonst | Und jetzt noch dein Lied |
+
+**Schritt 3 - das Persoenliche**
+
+3. **Das Lied** - `lied_link` und `lied_warum`. Der Knopf "Anhoeren"
+   oeffnet Kathis Spotify-App. Steht vor dem Text, damit sie Play
+   druecken und dann lesen kann, waehrend die Musik laeuft.
+4. **`erinnerung`** - eine Erinnerung, oder etwas, das du an ihr magst.
    Ueberschrift in der App: "FUER DICH"
-
-Darunter ein Knopf: **"Und jetzt dein Geschenk"**
-
-**Schritt 2 - die Animation.** Rubbeln, aufreissen, Schleife ziehen. Das
-Lied laeuft dabei weiter.
-
-**Schritt 3 - das Geschenk**
-
-3. Titel, Text, Bild, Hinweis, Datum, `noch_etwas`
-4. **`mitfinanziert_von`** - mit einem Kreis pro Person
 
 Beim Nachlesen steht alles auf einer Seite, ohne Animation.
 
-Ein Tag **ohne** Lied und Text springt gleich zur Animation.
+Ein Tag **ohne** Lied und Erinnerung bekommt gar keinen Knopf.
 
 ```json
 { "tag": 16, "titel": "Powerbank", "art": "versteckt",
@@ -118,11 +141,16 @@ schreibst **nur die Namen**, "Mitfinanziert von" setzt die App davor.
 
 ## Bilder und Ton
 
-Dateien in `bilder/` bzw. `audio/` legen und die vollstaendige
-Pages-URL in `bild_url` / `audio_url` eintragen, zum Beispiel:
+Am einfachsten direkt aus der Werkstatt hochladen - beim Feld auf
+**Datei auswaehlen**. Sie legt die Datei in `bilder/` bzw. `audio/` ab und
+traegt den Namen ein. Bilder ueber 900 kB werden dabei auf hoechstens
+1600 Pixel verkleinert, damit Kathi keine Megabytes laedt.
+
+Von Hand geht es auch: Datei in `bilder/` bzw. `audio/` legen und die
+vollstaendige Pages-URL in `bild_url` / `audio_url` eintragen:
 
 ```
-https://<benutzername>.github.io/adventskalender-inhalte/bilder/tag09.jpg
+https://juliii161-cyber.github.io/adventskalender-inhalte/bilder/tag09.jpg
 ```
 
 Die App legt geladene Medien lokal ab, damit sie auch ohne Netz wieder
