@@ -1,32 +1,32 @@
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-11-27",
+  "aktualisiert": "2026-11-29",
   "tuerchen": [
     {
       "tag": 1,
       "titel": "Freundschaftsarmband",
       "art": "versteckt",
       "erinnerung": "Wo wir stadion waren wars schön",
-      "lied_link": "https://open.spotify.com/intl-de/track/1a5cMbltNrlb1Rb9sRLykO?si=b74c56b76b9742fe"
+      "lied_link": "https://open.spotify.com/intl-de/track/1a5cMbltNrlb1Rb9sRLykO?si=b74c56b76b9742fe",
+      "text": "Yo das war mir wichtig, ich mag dich",
+      "hinweis": "Es liegt in Wessams Zimmer"
     },
     {
       "tag": 2,
-      "titel": "Weihnachtsmarkt-Date",
-      "art": "digital",
-      "text": "yo lass wihnachtsmarkt",
-      "mitfinanziert_von": "Mama Lucia"
+      "titel": "Lieblingschips",
+      "art": "versteckt"
     },
     {
       "tag": 3,
-      "titel": "Korb reparieren",
-      "art": "mitbringen"
-    },
-    {
-      "tag": 4,
       "titel": "Puma-Tanga 1",
       "art": "versteckt",
       "mitfinanziert_von": "Mom"
+    },
+    {
+      "tag": 4,
+      "titel": "Lesezeichen",
+      "art": "versteckt"
     },
     {
       "tag": 5,
@@ -45,8 +45,8 @@
     },
     {
       "tag": 8,
-      "titel": "Lesezeichen",
-      "art": "versteckt"
+      "titel": "Korb reparieren",
+      "art": "mitbringen"
     },
     {
       "tag": 9,
@@ -72,7 +72,7 @@
     },
     {
       "tag": 13,
-      "titel": "Kopfhörer",
+      "titel": "Fitnessuhr",
       "art": "versteckt"
     },
     {
@@ -98,16 +98,20 @@
     },
     {
       "tag": 18,
-      "art": "digital"
+      "titel": "Weihnachtsmarkt-Date",
+      "art": "digital",
+      "mitfinanziert_von": "Mom"
     },
     {
       "tag": 19,
-      "titel": "Lieblingschips",
-      "art": "versteckt"
+      "titel": "Weihnachtsmarkt-Date",
+      "art": "digital",
+      "text": "yo lass wihnachtsmarkt",
+      "mitfinanziert_von": "Mama Lucia"
     },
     {
       "tag": 20,
-      "titel": "Fitnessuhr",
+      "titel": "Kopfhörer",
       "art": "versteckt"
     },
     {
