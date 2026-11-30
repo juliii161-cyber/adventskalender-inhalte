@@ -1,0 +1,1959 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Türchen-Werkstatt</title>
+<!-- Nicht in Suchmaschinen. Das Repo ist öffentlich, aber niemand soll
+     hier zufällig über Kathis Geschenke stolpern. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@300;400;700&display=swap">
+<style>
+  /* Layout: Kalender in Wochenzeilen links, daneben fest stehend die
+     Vorschau und die Felder des gewählten Tages. Palette aus der App. */
+  :root {
+    --grund: #F6EFE6; --flaeche: #FFFFFF; --vertieft: #EFE3D6;
+    --rand: #E0CDBE; --rand-stark: #C9AF9C;
+    --schrift: #3A232B; --leise: #87696D;
+    --altrosa: #9C5F6E; --altrosa-weich: #F6E4E6;
+    --beere: #7B2D3B; --glanz: #9C7633;
+    --ok: #2F6B4F; --warn: #9A5700;
+    --haupt-grund: #7B2D3B; --haupt-schrift: #FFF4EC;
+    --schatten: 0 1px 2px rgba(58,35,43,.07), 0 2px 10px rgba(58,35,43,.05);
+    --anzeige: "Cormorant Garamond", Georgia, serif;
+    --text: "Lato", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --grund: #1E1216; --flaeche: #2B1A20; --vertieft: #241519;
+      --rand: #45292F; --rand-stark: #5E3A42;
+      --schrift: #FBF3E8; --leise: #C0A5A9;
+      --altrosa: #E8C4C7; --altrosa-weich: #3B242C;
+      --beere: #DC94A4; --glanz: #D9B36C;
+      --ok: #8FD3AE; --warn: #E8B98C;
+      --haupt-grund: #E8C4C7; --haupt-schrift: #2B1A20;
+      --schatten: 0 1px 2px rgba(0,0,0,.4);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --grund: #1E1216; --flaeche: #2B1A20; --vertieft: #241519;
+    --rand: #45292F; --rand-stark: #5E3A42;
+    --schrift: #FBF3E8; --leise: #C0A5A9;
+    --altrosa: #E8C4C7; --altrosa-weich: #3B242C;
+    --beere: #DC94A4; --glanz: #D9B36C;
+    --ok: #8FD3AE; --warn: #E8B98C;
+    --haupt-grund: #E8C4C7; --haupt-schrift: #2B1A20;
+    --schatten: 0 1px 2px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--grund); color: var(--schrift);
+    font-family: var(--text); font-size: 14px; line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 44px;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px); z-index: 20;
+    background: var(--vertieft);
+  }
+  .huelle { max-width: 1340px; margin: 0 auto; }
+
+  h1 {
+    font-family: var(--anzeige); font-weight: 700;
+    font-size: clamp(27px, 4vw, 38px); line-height: 1.1;
+    margin: 24px 0 4px; text-wrap: balance;
+  }
+  h1 span { color: var(--altrosa); }
+  .unter { color: var(--leise); margin: 0 0 16px; max-width: 62ch; }
+
+  /* --- Leiste --- */
+  .leiste {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19;
+    background: var(--vertieft); border: 1px solid var(--rand);
+    border-radius: 14px; padding: 10px 12px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 16px;
+  }
+  .stand { color: var(--leise); font-size: 12.5px; flex: 1 1 160px; min-width: 0; }
+  .plakette {
+    font-size: 12px; font-weight: 700; padding: 5px 10px;
+    border-radius: 999px; background: var(--flaeche);
+    border: 1px solid var(--rand); font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  button {
+    font: inherit; font-weight: 700; font-size: 13px;
+    border-radius: 9px; border: 1px solid var(--rand);
+    background: var(--flaeche); color: var(--schrift);
+    padding: 8px 13px; cursor: pointer;
+  }
+  button:hover { border-color: var(--altrosa); }
+  button:focus-visible, a:focus-visible, input:focus-visible,
+  textarea:focus-visible, select:focus-visible, .kachel:focus-visible {
+    outline: 2px solid var(--altrosa); outline-offset: 2px;
+  }
+  button.haupt {
+    background: var(--haupt-grund); border-color: var(--haupt-grund);
+    color: var(--haupt-schrift);
+  }
+  button.klein { font-weight: 400; padding: 5px 10px; font-size: 12.5px; }
+
+  /* --- Zwei Spalten --- */
+  .buehne {
+    display: grid; grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 22px; align-items: start;
+  }
+  @media (max-width: 1040px) { .buehne { grid-template-columns: minmax(0, 1fr); } }
+
+  /* --- Kalender --- */
+  .woche { margin-bottom: 18px; }
+  .woche h2 {
+    font-family: var(--text); font-size: 11.5px; font-weight: 700;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--leise); margin: 0 0 7px;
+  }
+  .woche.gebu h2 { color: var(--glanz); }
+  .raster { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+  .woche.gebu .raster {
+    background: var(--altrosa-weich); border: 1px solid var(--rand);
+    border-radius: 14px; padding: 7px;
+  }
+  @media (max-width: 620px) { .raster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .zelle.luecke { visibility: hidden; }
+  @media (max-width: 620px) { .zelle.luecke { display: none; } }
+
+  .kachel {
+    display: flex; flex-direction: column; gap: 5px;
+    text-align: left; width: 100%;
+    background: var(--flaeche); border: 1px solid var(--rand);
+    border-radius: 12px; padding: 8px 8px 9px;
+    box-shadow: var(--schatten);
+    font-weight: 400; min-height: 104px; cursor: pointer;
+  }
+  .kachel.gewaehlt { border-color: var(--altrosa); border-width: 2px; padding: 7px 7px 8px; }
+  .kachel .oben { display: flex; align-items: baseline; gap: 5px; }
+  .kachel .n {
+    font-family: var(--anzeige); font-weight: 700; font-size: 21px;
+    line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  .kachel .wt { font-size: 11px; color: var(--leise); }
+  .kachel .sym { margin-left: auto; font-size: 15px; line-height: 1; }
+  .kachel .zeit {
+    font-size: 10.5px; color: var(--leise);
+    font-variant-numeric: tabular-nums; letter-spacing: .3px;
+  }
+  .kachel .was {
+    font-size: 12px; line-height: 1.3; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .kachel .was.leer { color: var(--leise); font-style: italic; }
+  .punkte { display: flex; gap: 3px; margin-top: auto; padding-top: 5px; }
+  .punkte i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--rand-stark); display: block;
+  }
+  .punkte i.an { background: var(--altrosa); }
+  .punkte i.gabe.an { background: var(--glanz); }
+
+  /* --- Seitenspalte --- */
+  .spalte {
+    position: sticky; top: calc(env(safe-area-inset-top, 0px) + 74px);
+    max-height: calc(100vh - 96px); overflow: auto;
+    display: flex; flex-direction: column; gap: 14px; padding-right: 2px;
+  }
+  @media (max-width: 1040px) {
+    .spalte { position: static; max-height: none; overflow: visible; }
+  }
+  .karte {
+    background: var(--flaeche); border: 1px solid var(--rand);
+    border-radius: 16px; padding: 14px 15px 16px; box-shadow: var(--schatten);
+  }
+  .karte > h3:first-child { margin-top: 0; }
+  .karte h3 {
+    font-size: 11.5px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--glanz); margin: 16px 0 6px;
+  }
+  .karte .tagkopf {
+    display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .karte .tagkopf b { font-family: var(--anzeige); font-size: 24px; font-weight: 700; }
+  .karte .tagkopf span { color: var(--leise); font-size: 12.5px; }
+  .blaettern { display: flex; gap: 6px; margin-left: auto; }
+
+  .feld { margin-top: 12px; }
+  label { display: block; font-size: 11.5px; letter-spacing: 1.3px;
+          text-transform: uppercase; color: var(--glanz); margin-bottom: 3px; }
+  .hilfe { font-size: 12px; color: var(--leise); margin: 0 0 5px; }
+  .hilfe a { color: var(--beere); }
+  input[type="text"], textarea, select {
+    font: inherit; width: 100%; background: var(--grund); color: var(--schrift);
+    border: 1px solid var(--rand); border-radius: 10px; padding: 8px 10px;
+  }
+  textarea { resize: vertical; min-height: 62px; }
+  .gruppe { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--rand); }
+  .gruppe h4 {
+    margin: 10px 0 0; font-family: var(--anzeige);
+    font-size: 19px; font-weight: 700; color: var(--altrosa);
+  }
+  .schalter { display: flex; gap: 9px; align-items: flex-start; margin-top: 14px; }
+  .schalter input { margin-top: 3px; flex: none; width: 17px; height: 17px; accent-color: var(--beere); }
+  .schalter span { font-size: 12.5px; color: var(--leise); }
+  .schalter b { color: var(--schrift); }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: .9em;
+         background: var(--altrosa-weich); padding: 1px 5px; border-radius: 5px;
+         word-break: break-all; }
+
+  /* --- Plan --- */
+  .plan .pos { margin: 9px 0; font-size: 13px; }
+  .plan .was { font-weight: 700; }
+  .plan .zusatz, .plan .notiz { color: var(--leise); }
+  .plan .notiz { margin: 3px 0 0; font-size: 12.5px; }
+  .mom { color: var(--beere); font-weight: 700; }
+  /* --- Verschieben --- */
+  .griff {
+    position: absolute; top: 4px; right: 4px;
+    width: 26px; height: 26px; padding: 0; border-radius: 8px;
+    border: 1px solid transparent; background: none;
+    color: var(--leise); font-size: 14px; line-height: 1;
+    display: grid; place-items: center; cursor: grab;
+    touch-action: none;
+  }
+  .griff:hover { background: var(--altrosa-weich); border-color: var(--rand); }
+  .zelle { position: relative; display: flex; }
+  .zelle > .kachel { flex: 1; min-width: 0; }
+  .kachel.quelle { opacity: .45; }
+  .kachel.ziel { border-color: var(--beere); border-width: 2px; padding: 7px 7px 8px; }
+  body.verschiebt .kachel { cursor: copy; }
+  body.verschiebt { user-select: none; -webkit-user-select: none; }
+
+  .vorrat {
+    display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+    background: var(--vertieft); border: 1px dashed var(--rand-stark);
+    border-radius: 12px; padding: 9px 11px; margin-bottom: 16px;
+  }
+  .vorrat > b { font-size: 11.5px; letter-spacing: 1.3px;
+                text-transform: uppercase; color: var(--leise); }
+  .idee {
+    position: relative; display: inline-flex; align-items: center; gap: 7px;
+    background: var(--flaeche); border: 1px solid var(--rand);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px;
+    box-shadow: var(--schatten); cursor: grab; touch-action: none;
+  }
+  .idee.quelle { opacity: .45; }
+  .idee .zeichen { color: var(--leise); font-size: 12px; }
+  .vorrat .leerhinweis { font-size: 12.5px; color: var(--leise); font-style: italic; }
+
+  /* --- Vorschau: Nachbau des Türchens --- */
+  .v-handy {
+    background: #2B1A20; color: #FBF3E8; border-radius: 14px;
+    padding: 13px; font-size: 13px; line-height: 1.45;
+  }
+  .v-handy p { margin: 7px 0; }
+  .v-plakette {
+    display: inline-block; font-size: 10.5px; letter-spacing: .7px;
+    border: 1px solid rgba(217,179,108,.5); background: rgba(217,179,108,.16);
+    color: #E6DACB; padding: 3px 10px; border-radius: 999px; margin-bottom: 9px;
+  }
+  .v-kasten { border-radius: 12px; background: #3A232B; padding: 10px 12px; margin: 9px 0; }
+  .v-kasten.v-person { background: linear-gradient(135deg, rgba(156,95,110,.55), #3A232B); }
+  .v-kasten.v-lied { border: 1px solid rgba(201,139,150,.45); }
+  .v-kasten.v-mehr { border: 1px solid rgba(217,179,108,.55); }
+  .v-kopf { font-size: 10px; letter-spacing: 1.4px; color: #E6DACB; margin-bottom: 5px; }
+  .v-stark { font-weight: 700; }
+  .v-titel { font-family: var(--anzeige); font-size: 21px; margin: 4px 0; }
+  .v-verdeckt { font-size: 11.5px; font-style: italic; color: #CDB8B8; }
+  .v-fehlt { font-size: 11.5px; font-style: italic; color: #E8B98C; }
+  .v-art { font-size: 10px; letter-spacing: 1.3px; color: #CDB8B8; }
+  .v-linie { height: 1px; background: rgba(205,184,184,.22); margin: 14px 0; }
+  .v-knopf { display: inline-block; border: 1px solid rgba(251,243,232,.4);
+             border-radius: 999px; padding: 4px 13px; font-size: 12px; }
+  .v-bild { height: 64px; border-radius: 10px; display: grid; place-items: center;
+            font-size: 11px; color: #CDB8B8; margin: 9px 0;
+            background: repeating-linear-gradient(135deg, #3A232B 0 8px, #2F1E24 8px 16px); }
+  /* --- Auf GitHub speichern --- */
+  .gh-zeile { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    margin-top: 8px; }
+  .gh-zeile input[type=password] { flex: 1 1 240px; min-width: 0; }
+  .gh-block {
+    margin-top: 14px; border: 1px solid var(--rand); border-radius: 14px;
+    padding: 13px 15px; background: var(--vertieft);
+  }
+  .gh-block h4 {
+    margin: 0 0 8px; font-size: 12px; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--leise);
+  }
+  .gh-block ul { margin: 0; padding-left: 19px; }
+  .gh-block li { margin: 4px 0; font-size: 13.5px; }
+  .gh-block li b { font-variant-numeric: tabular-nums; }
+  .gh-block .felder { color: var(--leise); }
+  input[type=file] {
+    font: inherit; font-size: 12.5px; max-width: 100%;
+    color: var(--leise);
+  }
+  input[type=file]::file-selector-button {
+    font: inherit; font-weight: 700; font-size: 12.5px;
+    border-radius: 9px; border: 1px solid var(--rand);
+    background: var(--flaeche); color: var(--schrift);
+    padding: 6px 11px; margin-right: 9px; cursor: pointer;
+  }
+  .hochladen { margin: 7px 0 0; display: flex; gap: 9px;
+    align-items: center; flex-wrap: wrap; }
+  .hochladen-stand { font-size: 12.5px; color: var(--leise); }
+  .anleitung { margin-top: 12px; }
+  .anleitung summary { cursor: pointer; font-weight: 700; font-size: 13px; }
+  .anleitung ol { padding-left: 20px; }
+  .anleitung li { margin: 5px 0; font-size: 13.5px; }
+
+  .person { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .person input { flex: 1 1 90px; min-width: 0; }
+  .rund { width: 30px; height: 30px; border-radius: 50%; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--altrosa); color: var(--creme); font-size: 12px;
+    overflow: hidden; }
+  .rund img { width: 100%; height: 100%; object-fit: cover; }
+  .v-weiter { display: block; text-align: center; margin: 14px 0 2px; }
+  .v-leute { display: flex; gap: 14px; flex-wrap: wrap; }
+  .v-leute span { display: flex; flex-direction: row; align-items: center; gap: 7px;
+                  gap: 3px; font-size: 10.5px; width: 50px; text-align: center; }
+  .v-leute img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+  .v-leute i { width: 26px; height: 26px; border-radius: 50%; font-style: normal;
+               background: rgba(156,95,110,.6); display: grid; place-items: center;
+               font-size: 13px; font-weight: 700; }
+  .v-vorher { font-size: 12px; color: var(--leise); line-height: 1.6; margin-bottom: 9px; }
+
+  /* --- Ausgabe --- */
+  #ausgabe { font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+             min-height: 150px; white-space: pre; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); }
+  details.anleitung { margin-bottom: 16px; }
+  details.anleitung > summary {
+    cursor: pointer; font-weight: 700; padding: 11px 14px;
+    background: var(--flaeche); border: 1px solid var(--rand); border-radius: 14px;
+  }
+  details.anleitung[open] > summary { border-radius: 14px 14px 0 0; }
+  .anleitung .inhalt {
+    border: 1px solid var(--rand); border-top: 0;
+    border-radius: 0 0 14px 14px; padding: 4px 18px 16px; background: var(--flaeche);
+  }
+  .anleitung h3 { font-size: 11.5px; letter-spacing: 1.5px; text-transform: uppercase;
+                  color: var(--glanz); margin: 18px 0 6px; }
+  .anleitung ol, .anleitung ul { margin: 6px 0; padding-left: 21px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="huelle">
+  <h1>Türchen-<span>Werkstatt</span></h1>
+  <p class="unter">Alle 24 Türchen für Kathi. Links der Kalender, rechts die
+    Vorschau und die Felder des gewählten Tages. Dein Entwurf bleibt in
+    diesem Browser; gespeichert wird unten mit <b>Auf GitHub speichern</b>.</p>
+
+  <div class="leiste">
+    <button class="haupt" id="btnKopieren">JSON kopieren</button>
+    <button id="btnLaden">Stand laden</button>
+    <button id="btnPlanAlle">Alles aus dem Plan</button>
+    <span class="plakette" id="zaehler">0 / 24</span>
+    <span class="stand" id="stand">Lädt …</span>
+  </div>
+
+  <details class="anleitung">
+    <summary>Wie das hier funktioniert</summary>
+    <div class="inhalt">
+      <h3>In drei Schritten zu Kathi</h3>
+      <ol>
+        <li>Tag im Kalender antippen, rechts die Felder ausfüllen. Deine
+          Ideen stehen schon drin.</li>
+        <li>Oben <b>JSON kopieren</b>.</li>
+        <li>Bei GitHub in <code>content.json</code> einsetzen:
+          <a href="https://github.com/juliii161-cyber/adventskalender-inhalte/edit/main/content.json"
+             target="_blank" rel="noopener">hier bearbeiten</a> →
+          alles markieren, löschen, einsetzen → unten <b>Commit changes</b>.</li>
+      </ol>
+      <p>Nach etwa einer Minute ist es live. In der App: Einstellungen →
+        <b>Stand der Inhalte</b> antippen. <b>Keine neue APK nötig.</b></p>
+
+      <h3>Tage umsortieren</h3>
+      <p>Oben rechts auf jeder Kachel ist ein <b>✥</b>. Zieh es auf einen
+        anderen Tag — die beiden <b>tauschen den Platz</b>. Am Handy
+        genauso: ✥ antippen, dann den Zieltag antippen.</p>
+      <p>Oben steht der Vorrat <b>„Noch nicht verteilt“</b>. Zieh eine Idee
+        von dort auf einen Tag; was dort stand, wandert zurück in den
+        Vorrat. Und ✥ in den Vorrat gezogen räumt einen Tag frei.
+        <b>Verloren geht nichts.</b> Abbrechen mit Esc.</p>
+
+      <h3>Die Reihenfolge im Türchen</h3>
+      <ol>
+        <li><b>Die Animation</b> — rubbeln, aufreißen, an der Schlaufe ziehen.</li>
+        <li><b>Das Geschenk.</b></li>
+        <li>Darunter ein Knopf, und dahinter <b>Lied und Text</b>.</li>
+      </ol>
+      <p class="hilfe">Bei <b>Bringe ich ihr mit</b> steht auf dem Knopf
+        „Zur Entschädigung noch ein Lied“ — dort hat sie das Geschenk ja
+        noch nicht in der Hand.</p>
+      <p>Welche Geschenk-Felder auftauchen, hängt an der <b>Art</b>. Was
+        nicht passt, wird gar nicht gezeigt und landet auch nicht in der Datei.</p>
+
+      <h3>Das Lied</h3>
+      <p>Spotify-Link eintragen: in Spotify beim Lied auf
+        <b>„…“ → Teilen → Link kopieren</b>. Tippt Kathi auf
+        <b>Anhören</b>, geht ihre Spotify-App auf.</p>
+      <p class="hilfe">Fremde Musik als MP3 ins Repo zu legen geht nicht —
+        es ist öffentlich. Für eigene Aufnahmen gibt es das Feld
+        „Eigene Tonaufnahme“.</p>
+
+      <h3>Bilder und Töne</h3>
+      <p>Beim Bild-Feld auf <b>Hier hochladen</b> — das führt in den
+        richtigen Ordner. Danach hier nur den <b>Dateinamen</b> eintragen,
+        die volle Adresse baut die Werkstatt.</p>
+
+      <h3>Finanziert von — mit Foto</h3>
+      <p>Pro Person eine Zeile: <b>Name</b> und, wenn du magst, der
+        <b>Dateiname eines Fotos</b>. Das Foto lädst du selbst hoch —
+        der Link <b>Hier hochladen</b> steht direkt daneben und führt in
+        den Ordner <code>bilder/</code>.</p>
+      <p class="hilfe">Ohne Foto erscheinen die <b>Anfangsbuchstaben</b> in
+        einem Kreis. Ein Zeichen gibt es also immer, auch bevor du Fotos
+        hast. Quadratische Bilder sehen am besten aus — die App schneidet
+        rund zu.</p>
+
+      <h3>Dein Planungsbrett steckt hier drin</h3>
+      <p>Alle Ideen stehen schon in den Feldern, und bei jedem Tag findest
+        du rechts deine Notizen, Preise und „zahlt Mom“. <b>Das Brett
+        kannst du archivieren</b> (Stand 25. November). To-dos sind
+        bewusst nicht dabei — die machst du in deiner Aufgaben-App.</p>
+      <p class="hilfe"><b>Budget aus deinem Plan:</b> 250 €</p>
+    </div>
+  </details>
+
+  <div class="vorrat" id="vorrat"></div>
+
+  <div class="buehne">
+    <main id="kalender"></main>
+    <aside class="spalte" id="spalte"></aside>
+  </div>
+
+  <div class="karte" style="margin-top:22px">
+    <h3>Auf GitHub speichern</h3>
+    <p class="hilfe">Schreibt <code>content.json</code> direkt ins
+      Inhalte-Repo. Kein Kopieren, kein GitHub-Editor.</p>
+
+    <div class="feld">
+      <label for="token">Dein GitHub-Schl&uuml;ssel</label>
+      <p class="hilfe">Bleibt <b>nur in diesem Browser</b>. Nicht im
+        Seitencode, nicht in der Werkstatt-Datenbank, nirgends sonst.
+        Auf einem anderen Ger&auml;t musst du ihn neu eintragen.</p>
+      <div class="gh-zeile">
+        <input type="password" id="token" placeholder="github_pat_&hellip;"
+          autocomplete="off" spellcheck="false" aria-label="GitHub-Schluessel">
+        <button class="klein" id="btnTokenMerken">Merken</button>
+        <button class="klein" id="btnTokenWeg">L&ouml;schen</button>
+      </div>
+    </div>
+
+    <p style="margin-top:14px">
+      <button class="haupt" id="btnSpeichern">Auf GitHub speichern</button>
+      <button id="btnPruefen">Verbindung testen</button>
+    </p>
+    <p class="hilfe" id="ghStand">Noch kein Schl&uuml;ssel eingetragen.</p>
+    <div id="ghDiff"></div>
+
+    <details class="anleitung">
+      <summary>Wie ich den Schl&uuml;ssel anlege</summary>
+      <ol>
+        <li>Auf <b>github.com</b> oben rechts auf dein Bild &rarr;
+          <b>Settings</b>.</li>
+        <li>Ganz unten links: <b>Developer settings</b>.</li>
+        <li><b>Personal access tokens</b> &rarr; <b>Fine-grained tokens</b>
+          &rarr; <b>Generate new token</b>.</li>
+        <li>Name: <code>Tuerchen-Werkstatt</code></li>
+        <li>Expiration: <b>Custom</b> &rarr; <b>31.12.2026</b></li>
+        <li>Resource owner: <code>juliii161-cyber</code></li>
+        <li>Repository access: <b>Only select repositories</b> &rarr;
+          nur <code>adventskalender-inhalte</code>.
+          <b>Nicht</b> <code>adventskalender</code> &mdash; das ist die App.</li>
+        <li>Permissions &rarr; Repository permissions &rarr; <b>Contents</b>
+          auf <b>Read and write</b>. Sonst nichts.
+          (&bdquo;Metadata: Read-only&ldquo; setzt GitHub selbst dazu.)</li>
+        <li><b>Generate token</b>, den Text kopieren (f&auml;ngt mit
+          <code>github_pat_</code> an) und oben einsetzen &rarr;
+          <b>Merken</b>.</li>
+      </ol>
+      <p class="hilfe">GitHub zeigt den Schl&uuml;ssel <b>nur einmal</b>.
+        Geht er verloren, legst du einfach einen neuen an und l&ouml;schst
+        den alten. Schlimmstenfalls k&ouml;nnte jemand damit dieses eine
+        Inhalte-Repo &auml;ndern &mdash; an die App, den Signier-Schl&uuml;ssel
+        oder Kathis Handy kommt er nicht.</p>
+    </details>
+  </div>
+
+  <div class="karte" style="margin-top:22px">
+    <h3>Notl&ouml;sung: von Hand einsetzen</h3>
+    <p class="hilfe">Falls das Speichern einmal nicht geht &mdash; Text
+      kopieren und bei GitHub in <code>content.json</code> einsetzen.</p>
+    <p class="hilfe" id="pruefung"></p>
+    <textarea id="ausgabe" readonly spellcheck="false"></textarea>
+    <p style="margin-top:10px">
+      <button class="haupt" id="btnKopieren2">JSON kopieren</button>
+      <span class="stand" id="kopierStand"></span>
+    </p>
+  </div>
+</div>
+
+<script>
+const PLAN = {"1":{"art":"versteckt","eintraege":[{"t":"Freundschaftsarmband","cat":"kauf","preis":12,"mom":false,"vakant":false,"notiz":"Auf Amazon kaufen. Partnerarmbänder im 2er-Set kosten meist 10–15 €. Wenn du selbst auch eins trägst, wirkt es mehr.\nMuss am 1.12. da sein, also diese Woche bestellen.","todos":["Armband (2er-Set?) aussuchen und bis 28.11. bestellen","Verpacken bzw. Versteck bei ihr überlegen"]}]},"2":{"art":"digital","eintraege":[{"t":"Playlist","cat":"selbst","preis":0,"mom":false,"vakant":false,"notiz":"Spotify-Playlist mit Liedern, die euch verbinden, auch aus eurer Anfangszeit. Zu jedem Lied ein paar Sätze, warum.","todos":["Liederliste sammeln","Playlist in Spotify anlegen","Zu jedem Lied ein paar Sätze schreiben","Link und Texte für die App bereitlegen"]}]},"3":{"art":"mitbringen","eintraege":[{"t":"Korb reparieren","cat":"unsicher","preis":null,"mom":false,"vakant":false,"notiz":"","todos":[]}]},"4":{"art":"versteckt","eintraege":[{"t":"Puma-Tanga 1","cat":"kauf","preis":20,"mom":true,"vakant":false,"notiz":"Größe S (stand auf dem Etikett bei ihr). Mom zahlt.\nPuma Strings Damen gibt es im 3er-Pack für 19,95 € (puma.com). Zwei 3er-Packs = zwei Türchen mit je 3 Stück. Einen 6er-Pack auf Zalando oder Amazon vergleichen.","todos":["Strings in S bestellen (Zalando, Amazon oder Puma)","Mit Mom Bezahlung klären","In zwei Päckchen aufteilen und verpacken"]}]},"5":{"art":"mitbringen","eintraege":[{"t":"Ich koche für dich","cat":"zeit","preis":0,"mom":false,"vakant":true,"notiz":"Sie darf sich ein Gericht wünschen.","todos":["Wunschgericht erfragen","Termin ausmachen und einkaufen"]}]},"6":{"art":"versteckt","eintraege":[{"t":"Powerbank","cat":"kauf","preis":20,"mom":false,"vakant":false,"notiz":"Amazon. Beispiel: CUKTECH 20.000 mAh, 45 W, mit eingebautem USB-C-Kabel, um 20 €.\n45 W reichen fürs Handy und für viele kleine Notebooks, die über USB-C laden, aber nicht für stärkere Laptops.","todos":["Prüfen, ob ihr Laptop über USB-C lädt","Powerbank bis 28.11. bestellen"]}]},"7":{"art":"mitbringen","eintraege":[{"t":"Blumenstrauß","cat":"kauf","preis":20,"mom":false,"vakant":false,"notiz":"","todos":["Strauß kaufen (bis 8.12.)"]}]},"8":{"art":"versteckt","eintraege":[{"t":"Lesezeichen","cat":"selbst","preis":6,"mom":false,"vakant":false,"notiz":"Selbst gemacht mit ausgedruckten WhatsApp-Stickern aus eurem Chat. Nichts personalisieren lassen, kein Spruch, keine gepresste Blume. Stickerpapier oder normales Papier plus Laminierfolie.","todos":["Lieblings-Sticker aus eurem Chat raussuchen","Ausdrucken (Stickerpapier oder Copyshop)","Auf Karton kleben, evtl. laminieren, Band dran"]}]},"9":{"art":"mitbringen","eintraege":[{"t":"Emotionale Landkarte (Collage)","cat":"selbst","preis":0,"mom":false,"vakant":false,"notiz":"Das große Geburtstagsgeschenk. Poster für ihre Wand als Collage, eine Landkarte von euren Orten, Momenten und Gefühlen. Braucht die meiste Zeit, also früh anfangen.","todos":["Konzept: Welche Orte, Momente und Gefühle kommen drauf?","Fotos raussuchen und drucken (dm/Rossmann)","Großes Papier, Kleber und Material besorgen","Collage bis 7.12. fertig machen"]}]},"10":{"art":"versteckt","eintraege":[{"t":"Bademantel altrosa","cat":"kauf","preis":40,"mom":true,"vakant":false,"notiz":"Mom zahlt. Waffelpiqué ist leicht und gut für die Sauna. Beispiel: normani Morgenmantel aus Waffelpiqué in Rosa, 39,95 € (Kaufland), Größen XS/S und M/L.\nBei Größe 36/38 eher M bzw. M/L. An deine Adresse liefern lassen, nicht an sie.","todos":["Größe anhand der Größentabelle prüfen","Bademantel bis ca. 3.12. bestellen","Mit Mom Bezahlung klären"]},{"t":"Sauna","cat":"zeit","preis":0,"mom":false,"vakant":false,"notiz":"Steht fest: Ihr geht am 10.12. zusammen in die Sauna (Geschenk vom letzten Weihnachten).","todos":[]}]},"11":{"art":"mitbringen","eintraege":[{"t":"Namen an der Wand","cat":"selbst","preis":0,"mom":false,"vakant":false,"notiz":"Nur an einer legalen Graffitiwand, an einer Wand mit Erlaubnis oder auf Leinwand. Leinwände z. B. bei Lidl ab 4,99 €.","todos":["Ort entscheiden: legale Wand oder Leinwand","Edding, Spraydose bzw. Leinwand besorgen"]}]},"12":{"art":"mitbringen","eintraege":[{"t":"Frühstück ans Bett","cat":"zeit","preis":12,"mom":false,"vakant":true,"notiz":"Noch offen, ob ihr am Samstag, 5.12., zusammen seid. Bleibt flexibel, weil sich die Inhalte der App jederzeit ändern lassen.","todos":["Klären, wo ihr am Wochenende 5./6.12. seid","Einkaufen (Brötchen, ihr Lieblingsaufstrich …)"]}]},"13":{"art":"versteckt","eintraege":[{"t":"Kopfhörer","cat":"unsicher","preis":40,"mom":false,"vakant":true,"notiz":"Noch offen. Erst vorsichtig herausfinden, was sie sich vorstellt. Ab etwa 40 €.","todos":["Unauffällig herausfinden, welche sie will","Bis ca. 12.12. entscheiden und bestellen"]}]},"14":{"art":"versteckt","eintraege":[{"t":"Puma-Tanga 2","cat":"kauf","preis":20,"mom":true,"vakant":false,"notiz":"Zweites Päckchen. Wenn ein 6er-Pack reicht, fällt dieser Preis weg.","todos":["Verpacken bzw. bei ihr verstecken"]}]},"15":{"art":"digital","eintraege":[{"t":"Gedicht","cat":"selbst","preis":0,"mom":false,"vakant":false,"notiz":"Als vorproduziertes Video in der App und zusätzlich schriftlich.","todos":["Gedicht schreiben","Video aufnehmen","Schön abschreiben oder drucken"]}]},"16":{"art":"versteckt","eintraege":[{"t":"Bowl","cat":"kauf","preis":20,"mom":false,"vakant":false,"notiz":"Es geht darum, dass sie endlich eine richtige Bowl hat, statt der Schüsseln bisher. Idee: dazuschreiben, dass sie die Bowl gegen die zwei Schüsseln tauschen kann.\nKaufen online oder bei Möbel Boss. Größe noch unklar.\nOffen: Ob das Wollknäuel hier dazukommt oder bei ihr versteckt wird.","todos":["Unauffällig herausfinden, welche Größe sie will","Bowl kaufen (online oder Möbel Boss)","Wollknäuel besorgen und Karte dazu schreiben","Entscheiden: Wollknäuel in die Bowl oder bei ihr verstecken"]}]},"17":{"art":"versteckt","eintraege":[{"t":"Lebkuchenherz „Guter Bua“","cat":"selbst","preis":5,"mom":false,"vakant":false,"notiz":"Selbst beschriften geht. Lebkuchenwelt (eBay) verkauft Rohlinge ohne Schrift, z. B. 21 cm für 3,49 €, und Sets zum Selbstbeschriften mit Zuckerschrift (14 cm 9,90 €, 21 cm 17,90 €).\nSchrift mit Eiweißspritzglasur (Puderzucker + Eiweiß) wird steinhart und hält. Lieferzeit steht nicht dabei, also früh bestellen.","todos":["Rohling oder Set bis 3.12. bestellen","Spritzglasur oder Zuckerschrift besorgen","„Guter Bua“ und Symbole auf Papier üben","Herz beschriften und einen Tag trocknen lassen"]}]},"18":{"art":"mitbringen","eintraege":[{"t":"Weihnachtsmarkt-Date","cat":"zeit","preis":null,"mom":true,"vakant":true,"notiz":"Der Ludwigsburger Barock-Weihnachtsmarkt läuft 2026 vom 24.11. bis 22.12. auf Marktplatz und Arsenalplatz (laut Stuttgarter Zeitung). Offen, ob ihr am 17. geht oder das Türchen es nur ankündigt.","todos":["Abend mit ihr ausmachen"]}]},"19":{"art":"versteckt","eintraege":[{"t":"Lieblingschips","cat":"kauf","preis":3,"mom":false,"vakant":false,"notiz":"Bei Edeka kaufen. Kann auch auf einen früheren Tag rutschen.","todos":["Ihre Lieblingssorte notieren","Bei Edeka kaufen"]}]},"20":{"art":"versteckt","eintraege":[{"t":"Fitnessuhr","cat":"kauf","preis":60,"mom":false,"vakant":false,"notiz":"Garmin Vivoactive 5. Die teuerste Anschaffung.\nGebraucht auf Kleinanzeigen meist 100–155 €. Die günstigsten heute: 69 € VB in Korntal-Münchingen (ca. 3 Jahre alt, Akku sehr gut, nah dran, abholbar) und 55 € VB in Hamburg (Akku 85–94 %).\n50–60 € ist knapp, aber möglich. Beim Kauf auf Akku, Ladekabel und Zurücksetzen achten (Garmin-Konto des Vorbesitzers muss entfernt sein).","todos":["Angebot in Korntal-Münchingen anschreiben","Beim Abholen testen: Akku, Display, zurückgesetzt?","Evtl. schönes Armband für sie dazu"]}]},"21":{"art":"digital","eintraege":[{"t":"Dein Lied","cat":"selbst","preis":0,"mom":false,"vakant":false,"notiz":"Gibt es noch nicht. Neu schreiben und als Video in der App zeigen.","todos":["Lied schreiben","Als Video aufnehmen","Bis ca. 18.12. fertig, damit es in die App kommt"]}]},"22":{"art":"mitbringen","eintraege":[{"t":"Nähauftrag (Hose)","cat":"zeit","preis":5,"mom":false,"vakant":false,"notiz":"Das Türchen sagt: Beim nächsten Treffen nehme ich deine kaputten Sachen mit und nähe sie.","todos":["Garn in passender Farbe bzw. Flicken besorgen","Sachen bei ihr abholen und nähen"]}]},"23":{"art":"versteckt","eintraege":[{"t":"Schmuckhalterung","cat":"kauf","preis":10,"mom":false,"vakant":false,"notiz":"Etwas Kreatives von Kleinanzeigen. Rund um Ludwigsburg gibt es viele für 5–20 €, z. B. eine orange Deko-Hand (Kornwestheim, 10 €), einen handgemachten Holz-Schmuckhalter (Bönnigheim, 20 € VB) oder einen Schmuckständer im Vintage-Kleid-Design (Gemmrigheim, 1 €).","todos":["Auf Kleinanzeigen aussuchen und anschreiben","Abholen, reinigen, verpacken"]}]},"24":{"art":"mitbringen","eintraege":[{"t":"Herzschlag-Bild","cat":"selbst","preis":0,"mom":false,"vakant":false,"notiz":"Deine Herzschlag-Kurve von damals, gemalt als Berglandschaft, weil sie Berge liebt. Leinwand (Lidl 50 × 70 cm, 4,99 €) plus Acrylfarben.","todos":["Herzschlag-Daten raussuchen und Kurve ausdrucken","Leinwand und Acrylfarben kaufen","Skizze: Kurve als Bergkette","Malen, bis 22.12. trocken"]},{"t":"Kunstworkshop","cat":"zeit","preis":64,"mom":false,"vakant":false,"notiz":"Einen Malkurs zu zweit suchen, passt zum Herzschlag-Bild. Muss nicht in der Adventszeit stattfinden, das Türchen kündigt ihn an.\nBeispiel: Kunstraum5 in Bad Cannstatt, 2 Stunden, 32 € pro Person (zu zweit 64 €).","todos":["Malkurs suchen","Malkurs buchen"]}]}};
+const PLAN_OFFEN = ["Wollknäulidee", "Blutspenden zusammen"];
+const PLAN_STAND = "25. November";
+
+const FELDER = [
+  // gruppe: "person" = vor dem Geschenk, "gabe" = das Geschenk selbst
+  // nur: bei welchen Arten das Feld ueberhaupt Sinn hat (leer = immer)
+  {k:"erinnerung", l:"Für dich", art:"lang", gruppe:"person",
+   h:"Eine Erinnerung, oder etwas, das du an ihr magst. Steht ganz oben, vor dem Lied und vor dem Geschenk."},
+  {k:"lied_link", l:"Lied — Spotify-Link", art:"text", gruppe:"person",
+   h:"In Spotify: Lied → ⋯ → Teilen → Link kopieren. Titel und Interpret sieht sie dort ohnehin."},
+  {k:"lied_warum", l:"Lied — warum dieses", art:"lang", gruppe:"person",
+   h:"Der eigentliche Grund. Das ist der Teil, der zählt."},
+
+  {k:"titel", l:"Überschrift", art:"text", gruppe:"gabe",
+   h:"Was es ist. Sieht Kathi normalerweise erst am Folgetag."},
+  {k:"text", l:"Text zum Geschenk", art:"lang", gruppe:"gabe",
+   h:"Was du ihr dazu schreibst."},
+  {k:"hinweis", l:"Wo es liegt", art:"lang", gruppe:"gabe", nur:["versteckt"],
+   h:"Der Suchhinweis. Erscheint im Kasten „Wo es liegt“."},
+  {k:"datum_uebergabe", l:"Bekommst du am", art:"text", gruppe:"gabe", nur:["mitbringen"],
+   h:"Zum Beispiel: 18. Dezember"},
+  {k:"bild_url", l:"Bild", art:"bild", gruppe:"gabe",
+   h:"Dateiname genügt, wenn das Bild im Ordner bilder/ liegt."},
+  {k:"audio_url", l:"Eigene Tonaufnahme", art:"bild", gruppe:"gabe", nur:["digital"],
+   h:"Nur für etwas, das du selbst aufgenommen hast — das spielt in der App. Datei in audio/ legen."},
+  {k:"link", l:"Link zum Geschenk", art:"text", gruppe:"gabe", nur:["digital"],
+   h:"Zum Beispiel eine Playlist. Für das Lied des Tages nimm oben den Spotify-Link."},
+  {k:"noch_etwas", l:"Da kommt noch etwas", art:"lang", gruppe:"gabe", nur:["mitbringen","versteckt"],
+   h:"Nur wenn es an diesem Tag zwei Geschenke gibt — am 24. gedacht."},
+  {k:"mitfinanziert_von", l:"Finanziert von", art:"leute", gruppe:"gabe",
+   h:"Wer bezahlt hat. Pro Person ein kleines rundes Bild — ohne Foto die Anfangsbuchstaben."},
+];
+
+/// Passt das Feld zur gewaehlten Art?
+function passt(f, art) { return !f.nur || f.nur.includes(art); }
+
+const BILDER_BASIS = "https://juliii161-cyber.github.io/adventskalender-inhalte/";
+const LADEN_BILDER = "https://github.com/juliii161-cyber/adventskalender-inhalte/upload/main/bilder";
+const LADEN_AUDIO = "https://github.com/juliii161-cyber/adventskalender-inhalte/upload/main/audio";
+
+/// Macht aus einem Dateinamen die volle Adresse. Eine echte Adresse
+/// bleibt, wie sie ist.
+function volleAdresse(wert, feld) {
+  const w = String(wert || "").trim();
+  if (!w) return "";
+  if (/^https?:\/\//i.test(w)) return w;
+  const ordner = feld === "audio_url" ? "audio/" : "bilder/";
+  return BILDER_BASIS + ordner + w.replace(/^\/+/, "");
+}
+// --- Finanziert von ------------------------------------------------------
+//
+// Intern immer eine Liste [{name, bild}]. Beim Lesen wird jede Schreibweise
+// angenommen, die in der content.json stehen darf: "Mama und Papa",
+// ["Oma","Opa"] oder [{name, bild_url}].
+
+const LEUTE = "mitfinanziert_von";
+
+function leuteLesen(w) {
+  const eine = (n, b) => ({name: String(n == null ? "" : n).trim(),
+                           bild: String(b == null ? "" : b).trim()});
+  const roh = Array.isArray(w)
+    ? w.map(e => (e && typeof e === "object") ? eine(e.name, e.bild_url || e.bild)
+                                              : eine(e, ""))
+    : String(w == null ? "" : w).split(/\s+und\s+|,|&|\+/i).map(n => eine(n, ""));
+  return roh.filter(p => p.name || p.bild);
+}
+
+/** Die Liste eines Tages -- einmal umgewandelt, danach unveraendert. */
+function leuteVon(t) {
+  if (!Array.isArray(t[LEUTE])) t[LEUTE] = leuteLesen(t[LEUTE]);
+  return t[LEUTE];
+}
+
+const kuerzel = (n) => String(n).trim().split(/\s+/).slice(0, 2)
+  .map(w => w ? w[0].toUpperCase() : "").join("") || "?";
+
+/** Ohne Fotos genuegt ein Text, mit Fotos die ausfuehrliche Form. */
+function leuteAusgeben(t) {
+  const liste = leuteVon(t).filter(p => p.name);
+  if (!liste.some(p => p.bild)) return liste.map(p => p.name).join(" und ");
+  return liste.map(p => p.bild
+    ? {name: p.name, bild_url: volleAdresse(p.bild, "bild_url")}
+    : {name: p.name});
+}
+
+/** Ist das Feld leer? Bei der Personenliste zaehlen nur echte Namen. */
+function feldLeer(t, f) {
+  return f.art === "leute" ? leuteVon(t).every(p => leer(p.name)) : leer(t[f.k]);
+}
+
+// --- Festwerte -----------------------------------------------------------
+const ZEITEN = ["08:00","12:29","08:51","09:15","08:16","11:15","11:35",
+  "10:27","08:03","10:57","09:12","12:49","12:06","11:06","11:49","13:47",
+  "09:46","13:17","09:41","08:44","12:39","10:08","13:01","10:30"];
+const ANLAESSE = {6:"Nikolaus & 2. Advent", 9:"Dein Geburtstag",
+  10:"Sauna-Tag", 13:"3. Advent", 20:"4. Advent", 24:"Heiligabend"};
+const SYMBOLE = {6:"\u{1F97F}", 9:"\u{1F382}", 10:"\u{1F9D8}",
+  13:"\u{1F56F}", 20:"\u{1F56F}", 24:"⭐"};
+const WT = ["So","Mo","Di","Mi","Do","Fr","Sa"];
+const WOCHEN = [
+  {titel:"Woche 1", tage:[1,2,3,4,5,6], vorlauf:1},
+  {titel:"Kathis Geburtstagswoche", tage:[7,8,9,10,11,12,13], gebu:true},
+  {titel:"Woche 3", tage:[14,15,16,17,18,19,20]},
+  {titel:"Woche 4 · Weihnachten", tage:[21,22,23,24]},
+];
+const QUELLE = "https://juliii161-cyber.github.io/adventskalender-inhalte/content.json";
+const SPEICHER = "werkstatt-entwurf-v2";
+
+// --- Zustand -------------------------------------------------------------
+let tage = [];
+for (let t = 1; t <= 24; t++) tage.push({tag: t, art: "digital"});
+let gewaehlt = 1;
+let vorrat = [];            // Ideen, die noch keinem Tag zugeordnet sind
+let zieht = null;           // {art:"tag"|"idee", tag?, index?}
+let db = null, ref = null, schreibt = false, nochmal = false, taktgeber = null;
+
+const $ = (s) => document.querySelector(s);
+const leer = (w) => w === undefined || w === null || String(w).trim() === "";
+const schutz = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const artName = (a) => a === "versteckt" ? "versteckt bei ihr"
+  : a === "mitbringen" ? "bringe ich mit" : "in der App";
+
+function hatPerson(t) {
+  return !leer(t.erinnerung) || !leer(t.lied_link) || !leer(t.lied_warum);
+}
+function hatGabe(t) {
+  return FELDER.some(f => f.gruppe === "gabe" && !feldLeer(t, f));
+}
+
+// --- Sichern -------------------------------------------------------------
+function alsDaten() {
+  return {tage: JSON.parse(JSON.stringify(tage)), vorrat, version: 3};
+}
+function uebernehmenDaten(d) {
+  if (!d) return;
+  if (Array.isArray(d.tage)) uebernehmen(d.tage);
+  if (Array.isArray(d.vorrat)) vorrat = d.vorrat.filter(x => !leer(x));
+}
+function sichern() {
+  try { localStorage.setItem(SPEICHER, JSON.stringify(alsDaten())); } catch (e) {}
+  if (!ref) return;
+  clearTimeout(taktgeber);
+  taktgeber = setTimeout(schreiben, 700);
+}
+async function schreiben() {
+  if (!ref) return;
+  if (schreibt) { nochmal = true; return; }
+  schreibt = true;
+  melden("Speichere …");
+  try {
+    await ref.set(alsDaten());
+    melden('<span class="ok">Gespeichert — auch auf dem Handy.</span>');
+  } catch (e) {
+    melden('<span class="warn">Speichern hat nicht geklappt. '
+      + "Dein Entwurf bleibt aber in diesem Browser.</span>");
+  }
+  schreibt = false;
+  if (nochmal) { nochmal = false; schreiben(); }
+}
+function melden(html) { $("#stand").innerHTML = html; }
+
+function wiederholen() {
+  try {
+    const roh = localStorage.getItem(SPEICHER);
+    if (!roh) return false;
+    uebernehmenDaten(JSON.parse(roh));
+    return true;
+  } catch (e) { return false; }
+}
+
+function uebernehmen(liste) {
+  for (const eintrag of liste) {
+    const nr = Number(eintrag && eintrag.tag);
+    if (!(nr >= 1 && nr <= 24)) continue;
+    const ziel = tage[nr - 1];
+    for (const f of FELDER) {
+      if (f.art === "leute") continue;
+      if (!leer(eintrag[f.k])) ziel[f.k] = String(eintrag[f.k]);
+    }
+    const leute = leuteLesen(eintrag[LEUTE]);
+    if (leute.length) ziel[LEUTE] = leute;
+    if (leer(ziel.erinnerung) && !leer(eintrag.ich_mag_an_dir)) {
+      ziel.erinnerung = String(eintrag.ich_mag_an_dir);
+    }
+    if (eintrag.art) ziel.art = String(eintrag.art);
+    if (eintrag.titel_sofort === true || eintrag.titel_sofort === "true") {
+      ziel.titel_sofort = true;
+    }
+  }
+}
+
+// --- Ausgabe -------------------------------------------------------------
+function bauen() {
+  const raus = tage.map(t => {
+    const o = {tag: t.tag};
+    if (!leer(t.titel)) o.titel = String(t.titel).trim();
+    o.art = t.art || "digital";
+    for (const f of FELDER) {
+      if (f.k === "titel" || !passt(f, o.art) || feldLeer(t, f)) continue;
+      o[f.k] = f.art === "leute" ? leuteAusgeben(t)
+        : f.art === "bild" ? volleAdresse(t[f.k], f.k)
+        : String(t[f.k]).trim();
+    }
+    if (t.titel_sofort) o.titel_sofort = true;
+    return o;
+  });
+  return {
+    _hinweis_fuer_julian: "Mit der Tuerchen-Werkstatt erstellt.",
+    version: 1,
+    aktualisiert: new Date().toISOString().slice(0, 10),
+    tuerchen: raus,
+  };
+}
+
+function ausgabeSchreiben() {
+  $("#ausgabe").value = JSON.stringify(bauen(), null, 2);
+
+  const nr = (f) => tage.filter(f).map(t => t.tag);
+  const fertig = tage.filter(t => hatPerson(t) && hatGabe(t)).length;
+  $("#zaehler").textContent = fertig + " / 24 fertig";
+
+  const ohneText = nr(t => leer(t.erinnerung));
+  const ohneLied = nr(t => leer(t.lied_link));
+  const versteckt = nr(t => t.art === "versteckt" && leer(t.hinweis));
+  const mitbringen = nr(t => t.art === "mitbringen" && leer(t.datum_uebergabe));
+  const liedOhneLink = nr(t => !leer(t.lied_warum) && leer(t.lied_link));
+  const kurz = (l) => l.length > 8
+    ? l.slice(0, 8).join(", ") + " und " + (l.length - 8) + " weitere" : l.join(", ");
+
+  const teile = [`<span class="${fertig === 24 ? "ok" : "warn"}">`
+    + `${fertig} von 24 Türchen sind ganz fertig.</span>`];
+  if (ohneText.length) teile.push(`Ohne Text: Tag ${kurz(ohneText)}.`);
+  if (ohneLied.length) teile.push(`Ohne Lied: Tag ${kurz(ohneLied)}.`);
+  if (liedOhneLink.length) teile.push('<span class="warn">Lied ohne Link, sie '
+    + `kann es nicht anhören: Tag ${kurz(liedOhneLink)}.</span>`);
+  if (versteckt.length) teile.push('<span class="warn">Versteckt, aber ohne '
+    + `Versteck-Hinweis: Tag ${kurz(versteckt)}.</span>`);
+  if (mitbringen.length) teile.push('<span class="warn">Bringe ich mit, aber '
+    + `ohne Datum: Tag ${kurz(mitbringen)}.</span>`);
+  $("#pruefung").innerHTML = teile.join(" ");
+}
+
+// --- Kalender ------------------------------------------------------------
+function kalenderZeichnen() {
+  const huelle = $("#kalender");
+  huelle.innerHTML = WOCHEN.map(w => {
+    const leere = Array.from({length: w.vorlauf || 0},
+      () => '<div class="zelle luecke" aria-hidden="true"></div>').join("");
+    const kacheln = w.tage.map(nr => {
+      const t = tage[nr - 1];
+      const wochentag = WT[new Date(2026, 11, nr).getDay()];
+      const text = !leer(t.titel) ? schutz(t.titel)
+        : !leer(t.erinnerung) ? schutz(t.erinnerung) : "noch leer";
+      const quelle = zieht && zieht.art === "tag" && zieht.tag === nr;
+      return `<div class="zelle">
+        <button class="kachel${gewaehlt === nr ? " gewaehlt" : ""}${quelle ? " quelle" : ""}"
+          data-tag="${nr}" aria-pressed="${gewaehlt === nr}">
+          <span class="oben">
+            <span class="n">${nr}</span>
+            <span class="wt">${wochentag}</span>
+            ${SYMBOLE[nr] ? `<span class="sym">${SYMBOLE[nr]}</span>` : ""}
+          </span>
+          <span class="zeit">○ ${ZEITEN[nr - 1]}</span>
+          <span class="was${leer(t.titel) && leer(t.erinnerung) ? " leer" : ""}">${text}</span>
+          <span class="punkte" aria-hidden="true">
+            <i class="${hatPerson(t) ? "an" : ""}"></i>
+            <i class="gabe ${hatGabe(t) ? "an" : ""}"></i>
+          </span>
+        </button>
+        <button class="griff" data-griff="${nr}" title="Verschieben"
+          aria-label="Inhalt von Tag ${nr} verschieben">\u2725</button>
+        </div>`;
+    }).join("");
+    return `<section class="woche${w.gebu ? " gebu" : ""}">
+        <h2>${w.titel}</h2>
+        <div class="raster">${leere}${kacheln}</div>
+      </section>`;
+  }).join("");
+}
+
+// --- Seitenspalte: Vorschau + Felder -------------------------------------
+function spalteZeichnen() {
+  const nr = gewaehlt;
+  const t = tage[nr - 1];
+  const i = nr - 1;
+
+  const feldHtml = (f) => {
+    if (f.art === "leute") return leuteHtml(f, t);
+    const wert = schutz(t[f.k] || "");
+    const eingabe = f.art === "lang"
+      ? `<textarea id="${f.k}-${nr}" data-feld="${f.k}">${wert}</textarea>`
+      : `<input type="text" id="${f.k}-${nr}" data-feld="${f.k}" value="${wert}">`;
+    let extra = "";
+    if (f.art === "bild") {
+      const ziel = f.k === "audio_url" ? LADEN_AUDIO : LADEN_BILDER;
+      const nimmt = f.k === "audio_url" ? "audio/*" : "image/*";
+      extra = `<p class="hochladen">
+          <input type="file" accept="${nimmt}" data-hochladen="${f.k}"
+            aria-label="Datei hochladen">
+        </p>
+        <p class="hilfe">Direkt von hier hochladen \u2014 der Dateiname
+          traegt sich dann selbst ein. Oder
+          <a href="${ziel}" target="_blank" rel="noopener">bei GitHub
+          ablegen</a> und den Namen hier eintippen.</p>`
+        + (leer(t[f.k]) ? ""
+          : `<p class="hilfe">Wird daraus: <code>${schutz(volleAdresse(t[f.k], f.k))}</code></p>`);
+    }
+    return `<div class="feld"><label for="${f.k}-${nr}">${f.l}</label>
+        <p class="hilfe">${f.h}</p>${eingabe}${extra}</div>`;
+  };
+  const leuteHtml = (f, t) => {
+    const liste = leuteVon(t);
+    const zeilen = liste.map((p, j) => `
+      <div class="person">
+        <span class="rund">${p.bild
+          ? `<img src="${schutz(volleAdresse(p.bild, "bild_url"))}" alt="">`
+          : schutz(kuerzel(p.name))}</span>
+        <input type="text" data-leute="name" data-nr="${j}"
+          value="${schutz(p.name)}" placeholder="Name" aria-label="Name">
+        <input type="text" data-leute="bild" data-nr="${j}"
+          value="${schutz(p.bild)}" placeholder="Foto (Dateiname)" aria-label="Foto">
+        <button class="klein" data-leuteweg="${j}" aria-label="Entfernen">\u2715</button>
+      </div>
+      <p class="hochladen">
+        <input type="file" accept="image/*" data-hochladen="bild"
+          data-leutebild="${j}"
+          aria-label="Foto fuer ${schutz(p.name) || "diese Person"} hochladen">
+      </p>`).join("");
+    return `<div class="feld"><label>${f.l}</label>
+      <p class="hilfe">${f.h}</p>
+      ${zeilen}
+      <p class="hilfe">
+        <button class="klein" data-leuteplus="1">+ Person</button>
+        &nbsp;Foto mit <b>Datei ausw\u00e4hlen</b> direkt hochladen \u2014
+        der Name traegt sich selbst ein.</p>
+    </div>`;
+  };
+  const gruppe = (name, titel) => {
+    const felder = FELDER.filter(f => f.gruppe === name && passt(f, t.art));
+    return felder.length
+      ? `<div class="gruppe"><h4>${titel}</h4>${felder.map(feldHtml).join("")}</div>`
+      : "";
+  };
+
+  $("#spalte").innerHTML = `
+    <div class="karte">
+      <div class="tagkopf">
+        <b>${nr}. Dezember</b>
+        <span>${WT[new Date(2026, 11, nr).getDay()]}${
+          ANLAESSE[nr] ? " · " + schutz(ANLAESSE[nr]) : ""} · geht auf um ${ZEITEN[i]}</span>
+        <span class="blaettern">
+          <button class="klein" data-sprung="-1" aria-label="Tag zurück">‹</button>
+          <button class="klein" data-sprung="1" aria-label="Tag vor">›</button>
+        </span>
+      </div>
+      <h3>Was Kathi sieht</h3>
+      ${vorschauHtml(t, i)}
+    </div>
+
+    <div class="karte">
+      <h3>Felder</h3>
+      <div class="feld">
+        <label for="art-${nr}">Art</label>
+        <p class="hilfe">Bestimmt, welche Geschenk-Felder auftauchen.</p>
+        <select id="art-${nr}" data-feld="art">
+          <option value="digital">In der App — Text, Bild, Ton, Link</option>
+          <option value="versteckt">Versteckt bei ihr zu Hause</option>
+          <option value="mitbringen">Bringe ich ihr mit</option>
+        </select>
+      </div>
+      ${gruppe("person", "1 · Erst das Persönliche")}
+      ${gruppe("gabe", "2 · Dann das Geschenk")}
+      <div class="schalter">
+        <input type="checkbox" id="sofort-${nr}" data-feld="titel_sofort"
+          ${t.titel_sofort ? "checked" : ""}>
+        <span><b>Überschrift schon am Tag selbst zeigen.</b>
+          Sonst sieht Kathi sie erst am Folgetag.</span>
+      </div>
+    </div>
+
+    ${planKarte(nr)}`;
+
+  const wahl = $(`#art-${nr}`);
+  if (wahl) wahl.value = t.art || "digital";
+}
+
+function planKarte(nr) {
+  const p = PLAN[nr];
+  if (!p) return "";
+  const stuecke = p.eintraege.map((e) => {
+    const zus = [];
+    if (e.preis) zus.push("ca. " + e.preis + " \u20ac");
+    if (e.mom) zus.push('<span class="mom">zahlt Mom</span>');
+    if (e.vakant) zus.push("noch nicht fest");
+    zus.push({kauf:"gekauft", selbst:"selbstgemacht", zeit:"Zeit zusammen",
+      unsicher:"nicht sicher"}[e.cat] || e.cat);
+    let h = `<div class="pos"><span class="was">${schutz(e.t)}</span>`;
+    h += ` <span class="zusatz">\u00b7 ${zus.join(" \u00b7 ")}</span>`;
+    if (e.notiz) h += `<p class="notiz">${schutz(e.notiz)}</p>`;
+    return h + "</div>";
+  }).join("");
+
+  return `<div class="karte plan">
+      <h3>Deine Notizen dazu (${PLAN_STAND})</h3>
+      ${stuecke}
+    </div>`;
+}
+
+
+/* Fuellt aus dem Plan -- nur dort, wo noch nichts steht. */
+function planUebernehmen(nr) {
+  const p = PLAN[nr];
+  if (!p) return 0;
+  const t = tage[nr - 1];
+  let n = 0;
+  const setzen = (feld, wert) => {
+    if (!wert || !leer(t[feld])) return;
+    t[feld] = wert; n++;
+  };
+  setzen("titel", p.eintraege[0].t);
+  if (t.art === "digital" && p.art !== "digital") t.art = p.art;
+  if (p.eintraege.length > 1) {
+    setzen("noch_etwas", "Und da ist noch etwas: " + p.eintraege[1].t);
+  }
+  if (p.eintraege.some(e => e.mom) && leuteVon(t).length === 0) {
+    t[LEUTE] = [{name: "Mom", bild: ""}];
+    n++;
+  }
+  return n;
+}
+
+// --- Vorschau: Nachbau des Tuerchens ------------------------------------
+
+/** Was auf dem Knopf unter dem Geschenk steht -- wie in der App. */
+function weiterText(t) {
+  const lied = !leer(t.lied_link) || !leer(t.lied_warum);
+  if (t.art === "mitbringen") {
+    return lied ? "\u266A Zur Entsch\u00e4digung noch ein Lied"
+                : "\u2726 Zur Entsch\u00e4digung noch etwas f\u00fcr dich";
+  }
+  return lied ? "\u266A Und jetzt noch dein Lied"
+              : "\u2726 Und jetzt noch etwas f\u00fcr dich";
+}
+
+function vorschauHtml(t, i) {
+  const nr = t.tag;
+  const kasten = (klasse, kopf, inhalt) =>
+    `<div class="v-kasten ${klasse}"><div class="v-kopf">${kopf}</div>${inhalt}</div>`;
+  // Reihenfolge seit 29.11.: Animation, Geschenk, dann Lied und Text.
+  const person = [];
+  if (!leer(t.lied_link) || !leer(t.lied_warum)) {
+    let h = "";
+    if (!leer(t.lied_warum)) h += `<p>${schutz(t.lied_warum)}</p>`;
+    h += leer(t.lied_link)
+      ? '<p class="v-fehlt">Kein Link \u2014 sie kann es nicht anh\u00f6ren</p>'
+      : '<p class="v-knopf">\u25B6 Anh\u00f6ren</p>';
+    person.push(kasten("v-lied", "\u266A DEIN LIED HEUTE", h));
+  }
+  if (!leer(t.erinnerung)) {
+    person.push(kasten("v-person", "“ FÜR DICH",
+      `<p>${schutz(t.erinnerung)}</p>`));
+  }
+
+  const gabe = [];
+  if (!leer(t.titel)) {
+    gabe.push(t.titel_sofort
+      ? `<p class="v-titel">${schutz(t.titel)}</p>`
+      : `<p class="v-verdeckt">Überschrift erscheint erst am ${nr + 1}. Dezember</p>`);
+  }
+  gabe.push(`<p class="v-art">${{
+    digital: "✦ FÜR DICH ZUM ANSCHAUEN",
+    versteckt: "⌕ VERSTECKT BEI DIR ZU HAUSE",
+    mitbringen: "⌘ BRINGE ICH DIR MIT",
+  }[t.art || "digital"]}</p>`);
+  if (!leer(t.text)) gabe.push(`<p>${schutz(t.text)}</p>`);
+  if (!leer(t.bild_url)) gabe.push('<div class="v-bild">Bild</div>');
+  if (!leer(t.audio_url) && t.art === "digital") {
+    gabe.push('<p class="v-knopf">▶ Aufnahme abspielen</p>');
+  }
+  if (!leer(t.hinweis) && t.art === "versteckt") {
+    gabe.push(kasten("", "⌕ WO ES LIEGT", `<p>${schutz(t.hinweis)}</p>`));
+  }
+  if (!leer(t.datum_uebergabe) && t.art === "mitbringen") {
+    gabe.push(kasten("", "⌘ BEKOMMST DU AM", `<p>${schutz(t.datum_uebergabe)}</p>`));
+  }
+  if (!leer(t.link) && t.art === "digital") {
+    gabe.push('<p class="v-knopf">↗ Öffnen</p>');
+  }
+  if (!leer(t.noch_etwas) && t.art !== "digital") {
+    gabe.push(kasten("v-mehr", "⌘ DA KOMMT NOCH ETWAS",
+      `<p>${schutz(t.noch_etwas)}</p>`));
+  }
+  const geldgeber = leuteVon(t).filter(p => !leer(p.name));
+  if (geldgeber.length) {
+    gabe.push(kasten("", "☻ FINANZIERT VON",
+      `<div class="v-leute">${geldgeber.map(p =>
+        `<span>${p.bild
+          ? `<img src="${schutz(volleAdresse(p.bild, "bild_url"))}" alt="">`
+          : `<i>${schutz(kuerzel(p.name))}</i>`}${schutz(p.name)}</span>`
+      ).join("")}</div>`));
+  }
+  const stuecke = [gabe.join("")];
+  if (person.length) {
+    stuecke.push(`<p class="v-knopf v-weiter">${weiterText(t)}</p>`);
+    stuecke.push('<div class="v-linie"></div>');
+    stuecke.push(person.join(""));
+  }
+
+  const nichts = !hatPerson(t) && !hatGabe(t);
+  return `<p class="v-vorher">
+      <b>vor ${ZEITEN[i]}</b> · graue Kachel mit Schloss und ein
+      Wartespruch. Nicht anrubbelbar.<br>
+      <b>ab ${ZEITEN[i]}</b> · Nachricht ${nr === 1
+        ? "„Yo Kathi ⭐ · Ich hab dir doch einen Adventskalender "
+          + "gemacht. Klick mich an!“"
+        : "„Dein Türchen ist jetzt verfügbar ⭐“"}<br>
+      <b>beim Öffnen</b> · erst die Animation, dann das Geschenk,
+      dann Lied und Text.
+    </p>
+    <div class="v-handy">
+      ${ANLAESSE[nr]
+        ? `<div class="v-plakette">${schutz(ANLAESSE[nr])}</div>` : ""}
+      ${nichts ? '<p class="v-fehlt">Hier ist noch nichts drin.</p>'
+               : stuecke.join("")}
+    </div>`;
+}
+
+// --- Verschieben ---------------------------------------------------------
+//
+// Zwei Wege, beide fuehren zum selben: ziehen mit Maus oder Finger, oder
+// antippen und dann das Ziel antippen. Letzteres ist auf dem Handy oft
+// bequemer und funktioniert auch mit der Tastatur.
+
+const FELDNAMEN = FELDER.map(f => f.k).concat("titel_sofort", "art");
+
+function inhaltLesen(t) {
+  const o = {};
+  for (const k of FELDNAMEN) if (t[k] !== undefined) o[k] = t[k];
+  return o;
+}
+function inhaltSchreiben(t, o) {
+  for (const k of FELDNAMEN) delete t[k];
+  Object.assign(t, o);
+  if (!t.art) t.art = "digital";
+}
+
+/** Tauscht den Inhalt zweier Tage. Die Tageszahl bleibt, wo sie ist. */
+function tageTauschen(a, b) {
+  if (a === b) return;
+  const x = inhaltLesen(tage[a - 1]);
+  const y = inhaltLesen(tage[b - 1]);
+  inhaltSchreiben(tage[a - 1], y);
+  inhaltSchreiben(tage[b - 1], x);
+}
+
+/** Legt eine Idee aus dem Vorrat auf einen Tag. Was dort stand, geht
+    zurueck in den Vorrat -- so geht nichts verloren. */
+function ideeAufTag(index, nr) {
+  const name = vorrat[index];
+  if (!name) return;
+  const t = tage[nr - 1];
+  const alt = t.titel;
+  inhaltSchreiben(t, {titel: name, art: t.art || "digital"});
+  vorrat.splice(index, 1);
+  if (!leer(alt)) vorrat.push(alt);
+}
+
+/** Schiebt den Inhalt eines Tages zurueck in den Vorrat. */
+function tagInVorrat(nr) {
+  const t = tage[nr - 1];
+  if (leer(t.titel)) return;
+  vorrat.push(t.titel);
+  inhaltSchreiben(t, {art: t.art});
+}
+
+/* `leise` heisst: nicht neu zeichnen. Beim Ziehen ist das Pflicht --
+   ein Neuzeichnen wuerde den Griff ersetzen, an dem der Zeiger haengt,
+   und damit mitten in der Bewegung alles abreissen. */
+function ziehenStarten(neu, leise) {
+  zieht = neu;
+  document.body.classList.add("verschiebt");
+  if (leise) {
+    const el = neu.art === "idee"
+      ? document.querySelector(`[data-idee="${neu.index}"]`)
+      : document.querySelector(`.kachel[data-tag="${neu.tag}"]`);
+    if (el) el.classList.add("quelle");
+    return;
+  }
+  zeichnen();
+  melden(zieht.art === "idee"
+    ? '<span class="ok">Jetzt den Tag antippen, auf den es soll.</span>'
+    : '<span class="ok">Jetzt den Tag antippen, mit dem getauscht wird. '
+      + "Oder hier oben in den Vorrat.</span>");
+}
+function ziehenBeenden(text) {
+  zieht = null;
+  document.body.classList.remove("verschiebt");
+  document.querySelectorAll(".ziel").forEach(e => e.classList.remove("ziel"));
+  sichern();
+  zeichnen();
+  if (text) melden(text);
+}
+
+function abschliessen(zielNr, inVorrat) {
+  if (!zieht) return;
+  const z = zieht;
+  if (inVorrat) {
+    if (z.art === "tag") {
+      tagInVorrat(z.tag);
+      ziehenBeenden(`<span class="ok">Tag ${z.tag} ist leer, die Idee liegt `
+        + "jetzt oben im Vorrat.</span>");
+    } else {
+      ziehenBeenden("");
+    }
+    return;
+  }
+  if (!zielNr) { ziehenBeenden(""); return; }
+  if (z.art === "idee") {
+    ideeAufTag(z.index, zielNr);
+    gewaehlt = zielNr;
+    ziehenBeenden(`<span class="ok">Auf den ${zielNr}. gelegt.</span>`);
+  } else {
+    if (z.tag === zielNr) { ziehenBeenden(""); return; }
+    tageTauschen(z.tag, zielNr);
+    gewaehlt = zielNr;
+    ziehenBeenden(`<span class="ok">Tag ${z.tag} und Tag ${zielNr} `
+      + "getauscht.</span>");
+  }
+}
+
+/* Ziehen mit Maus oder Finger. Der Griff hat touch-action: none, darum
+   stoert das Scrollen nicht. */
+function ziehenAnhaengen(el, start) {
+  el.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    el.setPointerCapture(e.pointerId);
+    start(true);
+    let letztes = null;
+    let bewegt = false;
+
+    const bewegen = (ev) => {
+      bewegt = true;
+      const unten = document.elementFromPoint(ev.clientX, ev.clientY);
+      const kachel = unten && unten.closest(".kachel[data-tag]");
+      const korb = unten && unten.closest("#vorrat");
+      const neu = kachel || korb;
+      if (neu !== letztes) {
+        if (letztes) letztes.classList.remove("ziel");
+        if (neu) neu.classList.add("ziel");
+        letztes = neu;
+      }
+    };
+    const los = (ev) => {
+      el.removeEventListener("pointermove", bewegen);
+      el.removeEventListener("pointerup", los);
+      el.removeEventListener("pointercancel", los);
+      if (letztes) letztes.classList.remove("ziel");
+      const unten = document.elementFromPoint(ev.clientX, ev.clientY);
+      const kachel = unten && unten.closest(".kachel[data-tag]");
+      const korb = unten && unten.closest("#vorrat");
+      if (kachel) { abschliessen(Number(kachel.dataset.tag), false); return; }
+      if (korb && bewegt) { abschliessen(null, true); return; }
+      // Nur getippt, oder daneben losgelassen: Es bleibt ausgewaehlt, und
+      // der naechste Tipp auf einen Tag schliesst es ab. Jetzt darf neu
+      // gezeichnet werden, der Zeiger haengt an nichts mehr.
+      const merk = zieht;
+      zieht = null;
+      ziehenStarten(merk);
+    };
+    el.addEventListener("pointermove", bewegen);
+    el.addEventListener("pointerup", los);
+    el.addEventListener("pointercancel", los);
+  });
+}
+
+function ziehenVerdrahten() {
+  document.querySelectorAll("[data-griff]").forEach(g => {
+    const nr = Number(g.dataset.griff);
+    ziehenAnhaengen(g, (leise) => ziehenStarten({art: "tag", tag: nr}, leise));
+  });
+  document.querySelectorAll("[data-idee]").forEach(k => {
+    const i = Number(k.dataset.idee);
+    ziehenAnhaengen(k, (leise) => ziehenStarten({art: "idee", index: i}, leise));
+  });
+}
+
+function vorratZeichnen() {
+  const el = $("#vorrat");
+  const kacheln = vorrat.map((name, i) => {
+    const an = zieht && zieht.art === "idee" && zieht.index === i;
+    return `<span class="idee${an ? " quelle" : ""}" data-idee="${i}"
+        role="button" tabindex="0">✥ ${schutz(name)}</span>`;
+  }).join("");
+  el.innerHTML = `<b>Noch nicht verteilt</b>${kacheln
+    || '<span class="leerhinweis">nichts — alle Ideen liegen auf einem Tag</span>'}`
+    + (zieht ? ` <button class="klein" id="btnAbbruch">Abbrechen</button>` : "");
+}
+
+// --- Zeichnen ------------------------------------------------------------
+function zeichnen() {
+  kalenderZeichnen();
+  vorratZeichnen();
+  spalteZeichnen();
+  ausgabeSchreiben();
+  ziehenVerdrahten();
+}
+function nurSpalte() { spalteZeichnen(); ausgabeSchreiben(); }
+
+// --- Ereignisse ----------------------------------------------------------
+$("#kalender").addEventListener("click", (e) => {
+  if (e.target.closest("[data-griff]")) return;
+  const kachel = e.target.closest(".kachel[data-tag]");
+  if (!kachel) return;
+  if (zieht) { abschliessen(Number(kachel.dataset.tag), false); return; }
+  gewaehlt = Number(kachel.dataset.tag);
+  zeichnen();
+  if (window.innerWidth <= 1040) {
+    $("#spalte").scrollIntoView({behavior: "smooth", block: "start"});
+  }
+});
+
+$("#spalte").addEventListener("click", (e) => {
+  const sprung = e.target.closest("[data-sprung]");
+  if (sprung) {
+    const neu = gewaehlt + Number(sprung.dataset.sprung);
+    if (neu >= 1 && neu <= 24) { gewaehlt = neu; zeichnen(); }
+    return;
+  }
+  const tTag = tage[gewaehlt - 1];
+  const plus = e.target.closest("[data-leuteplus]");
+  if (plus) {
+    leuteVon(tTag).push({name: "", bild: ""});
+    sichern(); nurSpalte();
+    return;
+  }
+  const weg = e.target.closest("[data-leuteweg]");
+  if (weg) {
+    leuteVon(tTag).splice(Number(weg.dataset.leuteweg), 1);
+    sichern(); nurSpalte(); kalenderZeichnen();
+    return;
+  }
+
+  const plan = e.target.closest("[data-plan]");
+  if (plan) {
+    const nr = Number(plan.dataset.plan);
+    const n = planUebernehmen(nr);
+    sichern();
+    zeichnen();
+    melden(n ? `<span class="ok">${n} Feld${n === 1 ? "" : "er"} aus dem Plan gefüllt.</span>`
+             : '<span class="warn">War schon ausgefüllt, nichts überschrieben.</span>');
+  }
+});
+
+$("#spalte").addEventListener("input", (e) => {
+  const el = e.target;
+  const t = tage[gewaehlt - 1];
+
+  if (el.dataset.leute) {
+    const liste = leuteVon(t);
+    const j = Number(el.dataset.nr);
+    while (liste.length <= j) liste.push({name: "", bild: ""});
+    liste[j][el.dataset.leute] = el.value;
+    sichern();
+    // Das runde Zeichen gleich mitziehen, ohne neu zu zeichnen.
+    const rund = el.closest(".person").querySelector(".rund");
+    const p = liste[j];
+    rund.innerHTML = p.bild
+      ? `<img src="${schutz(volleAdresse(p.bild, "bild_url"))}" alt="">`
+      : schutz(kuerzel(p.name));
+    auffrischen(t);
+    return;
+  }
+
+  const feld = el.dataset.feld;
+  if (!feld) return;
+  if (feld === "titel_sofort") t.titel_sofort = el.checked;
+  else t[feld] = el.value;
+  sichern();
+
+  if (feld === "art") { nurSpalte(); kalenderZeichnen(); return; }
+  auffrischen(t);
+});
+
+/** Vorschau, Ausgabe und Kachel nachziehen -- ohne den Fokus zu verlieren. */
+function auffrischen(t) {
+  ausgabeSchreiben();
+  const vor = $("#spalte .v-handy");
+  if (vor) {
+    const huelle = document.createElement("div");
+    huelle.innerHTML = vorschauHtml(t, gewaehlt - 1);
+    vor.replaceWith(huelle.querySelector(".v-handy"));
+  }
+  const kachel = $(`.kachel[data-tag="${gewaehlt}"]`);
+  if (kachel) {
+    const was = kachel.querySelector(".was");
+    const text = !leer(t.titel) ? t.titel : !leer(t.erinnerung) ? t.erinnerung : "noch leer";
+    was.textContent = text;
+    was.className = "was" + (leer(t.titel) && leer(t.erinnerung) ? " leer" : "");
+    const punkte = kachel.querySelectorAll(".punkte i");
+    punkte[0].className = hatPerson(t) ? "an" : "";
+    punkte[1].className = "gabe " + (hatGabe(t) ? "an" : "");
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, textarea, select")) return;
+  if (e.key === "ArrowLeft" && gewaehlt > 1) { gewaehlt--; zeichnen(); }
+  if (e.key === "ArrowRight" && gewaehlt < 24) { gewaehlt++; zeichnen(); }
+});
+
+$("#vorrat").addEventListener("click", (e) => {
+  if (e.target.id === "btnAbbruch") { ziehenBeenden("Abgebrochen."); return; }
+  if (zieht && zieht.art === "tag") abschliessen(null, true);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && zieht) ziehenBeenden("Abgebrochen.");
+});
+
+async function laden() {
+  melden("Hole den aktuellen Stand …");
+  try {
+    const antwort = await fetch(QUELLE + "?frisch=" + Date.now(), {cache: "no-store"});
+    if (!antwort.ok) throw new Error("HTTP " + antwort.status);
+    const daten = await antwort.json();
+    const liste = Array.isArray(daten) ? daten : daten.tuerchen;
+    if (!Array.isArray(liste)) throw new Error("keine Türchen gefunden");
+    uebernehmen(liste);
+    sichern();
+    zeichnen();
+    melden(`<span class="ok">Geladen: ${liste.length} Türchen, Stand `
+      + `${schutz(daten.aktualisiert || "unbekannt")}.</span>`);
+  } catch (fehler) {
+    melden(`<span class="warn">Laden ging nicht (${schutz(fehler.message)}). `
+      + "Du kannst trotzdem weiterarbeiten.</span>");
+  }
+}
+
+async function kopieren(wohin) {
+  const text = $("#ausgabe").value;
+  const sagen = (t, gut) => {
+    $(wohin).innerHTML = `<span class="${gut ? "ok" : "warn"}">${t}</span>`;
+  };
+  try {
+    await navigator.clipboard.writeText(text);
+    sagen("Kopiert. Jetzt bei GitHub in content.json einsetzen.", true);
+  } catch (e) {
+    $("#ausgabe").focus();
+    $("#ausgabe").select();
+    sagen("Kopieren ging nicht — der Text ist markiert, bitte selbst kopieren.", false);
+  }
+}
+
+$("#btnLaden").addEventListener("click", laden);
+$("#btnKopieren").addEventListener("click", () => kopieren("#stand"));
+$("#btnKopieren2").addEventListener("click", () => kopieren("#kopierStand"));
+$("#btnPlanAlle").addEventListener("click", () => {
+  let summe = 0;
+  for (let nr = 1; nr <= 24; nr++) summe += planUebernehmen(nr);
+  sichern();
+  zeichnen();
+  melden(summe
+    ? `<span class="ok">${summe} leere Felder aus dem Plan gefüllt. Nichts überschrieben.</span>`
+    : '<span class="warn">Alles war schon ausgefüllt.</span>');
+});
+
+
+// --- Auf GitHub speichern -------------------------------------------------
+//
+// Der Schluessel liegt ausschliesslich im localStorage dieses Browsers.
+// Er steht nicht im Seitencode und wird nie in die Werkstatt-Datenbank
+// geschrieben (alsDaten() kennt nur tage und vorrat).
+
+const GH_API = "https://api.github.com";
+const GH_BESITZER = "juliii161-cyber";
+const GH_REPO = "adventskalender-inhalte";
+const GH_DATEI = "content.json";
+const SCHLUESSEL_FACH = "werkstatt-gh-token";
+const SHA_FACH = "werkstatt-gh-sha";
+
+const fachLesen = (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const fachSchreiben = (k, v) => {
+  try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {}
+};
+
+function ghMelden(html) { $("#ghStand").innerHTML = html; }
+function ghBlock(html) { $("#ghDiff").innerHTML = html; }
+
+/** Ruft die GitHub-API. Haengt den Schluessel an, falls einer da ist. */
+async function ghRufen(pfad, optionen = {}) {
+  const kopf = { Accept: "application/vnd.github+json" };
+  const schluessel = fachLesen(SCHLUESSEL_FACH);
+  if (schluessel && optionen.mitSchluessel !== false) {
+    kopf.Authorization = "Bearer " + schluessel;
+  }
+  if (optionen.koerper) kopf["Content-Type"] = "application/json";
+
+  const antwort = await fetch(GH_API + pfad, {
+    method: optionen.art || "GET",
+    headers: kopf,
+    body: optionen.koerper ? JSON.stringify(optionen.koerper) : undefined,
+    cache: "no-store",
+  });
+  let daten = null;
+  try { daten = await antwort.json(); } catch (e) {}
+  return { ok: antwort.ok, status: antwort.status, daten };
+}
+
+// Base64 mit Umlauten -- btoa allein kann nur Zeichen bis 255.
+function nachBase64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let roh = "";
+  for (const b of bytes) roh += String.fromCharCode(b);
+  return btoa(roh);
+}
+function ausBase64(b64) {
+  const roh = atob(String(b64 || "").replace(/\s/g, ""));
+  return new TextDecoder().decode(Uint8Array.from(roh, (c) => c.charCodeAt(0)));
+}
+
+const heuteAlsText = () => {
+  const d = new Date();
+  const zwei = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
+};
+
+/** Was wir hochladen wuerden: gebaut, mit heutigem Datum. */
+function ghInhaltBauen() {
+  const obj = bauen();
+  obj.aktualisiert = heuteAlsText();
+  return obj;
+}
+
+/** Gibt eine Liste von Beanstandungen zurueck -- leer heisst in Ordnung. */
+function ghPruefen(text) {
+  const fehler = [];
+  let obj;
+  try {
+    obj = JSON.parse(text);
+  } catch (e) {
+    return ["Das waere kein gueltiges JSON (" + e.message + ")."];
+  }
+  const liste = obj && obj.tuerchen;
+  if (!Array.isArray(liste)) return ["Keine Tuerchen-Liste gefunden."];
+  if (liste.length !== 24) fehler.push(`${liste.length} Tuerchen statt 24.`);
+  for (let n = 1; n <= 24; n++) {
+    const wie_oft = liste.filter((t) => t && t.tag === n).length;
+    if (wie_oft !== 1) fehler.push(`Tag ${n} kommt ${wie_oft}-mal vor.`);
+  }
+  return fehler;
+}
+
+const FELD_NAME = (() => {
+  const m = { art: "Art", titel_sofort: "Ueberschrift sofort", tag: "Tag" };
+  for (const feld of FELDER) m[feld.k] = feld.l;
+  return m;
+})();
+
+/** Welche Tage sich gegenueber dem Stand auf GitHub aendern. */
+function ghUnterschiede(altText, neuObj) {
+  let alt;
+  try { alt = JSON.parse(altText); } catch (e) { return null; }
+  const nach = (o) => {
+    const k = {};
+    for (const t of (o && o.tuerchen) || []) if (t && t.tag) k[t.tag] = t;
+    return k;
+  };
+  const a = nach(alt), b = nach(neuObj);
+  const zeilen = [];
+  for (let n = 1; n <= 24; n++) {
+    const x = a[n] || {}, y = b[n] || {};
+    const alle = new Set([...Object.keys(x), ...Object.keys(y)]);
+    alle.delete("tag");
+    const felder = [...alle].filter(
+      (k) => JSON.stringify(x[k]) !== JSON.stringify(y[k]),
+    );
+    if (felder.length) zeilen.push({ tag: n, felder });
+  }
+  return zeilen;
+}
+
+/** Macht aus einer GitHub-Antwort einen Satz, den man verstehen kann. */
+function ghFehlerText(antwort) {
+  const meldung = (antwort.daten && antwort.daten.message) || "";
+  if (/rate limit/i.test(meldung)) {
+    return fachLesen(SCHLUESSEL_FACH)
+      ? "GitHub bremst gerade (zu viele Anfragen). Warte eine Minute."
+      : "GitHub bremst nicht angemeldete Zugriffe. Trag den Schluessel ein "
+        + "\u2014 damit passiert das praktisch nie.";
+  }
+  if (antwort.status === 401) {
+    return "Der Schluessel wird nicht angenommen. Abgelaufen, oder beim "
+      + "Kopieren ist etwas verrutscht.";
+  }
+  if (antwort.status === 403) {
+    return "Der Schluessel darf das nicht. Er braucht \u201eContents: "
+      + "Read and write\u201c auf diesem Repo.";
+  }
+  if (antwort.status === 404) {
+    return "GitHub findet das Repo nicht. Beim Schluessel muss unter "
+      + "\u201eOnly select repositories\u201c adventskalender-inhalte "
+      + "ausgewaehlt sein.";
+  }
+  return "GitHub antwortete mit " + antwort.status
+    + (meldung ? " (" + meldung + ")" : "") + ".";
+}
+
+let ghFertig = null; // {text, sha} -- liegt bereit zum Schreiben
+
+/** Schritt 1: pruefen, Stand holen, Unterschiede zeigen. */
+async function ghVorbereiten() {
+  ghFertig = null;
+  ghBlock("");
+
+  if (!fachLesen(SCHLUESSEL_FACH)) {
+    ghMelden('<span class="warn">Erst den Schluessel eintragen und auf '
+      + "<b>Merken</b> druecken. Wie du ihn anlegst, steht unten.</span>");
+    return;
+  }
+
+  const obj = ghInhaltBauen();
+  const text = JSON.stringify(obj, null, 2) + "\n";
+
+  const fehler = ghPruefen(text);
+  if (fehler.length) {
+    ghMelden('<span class="warn">Nicht gespeichert.</span>');
+    ghBlock('<div class="gh-block"><h4>Das stimmt noch nicht</h4><ul>'
+      + fehler.map((f) => `<li>${schutz(f)}</li>`).join("") + "</ul></div>");
+    return;
+  }
+
+  ghMelden("Hole den Stand von GitHub …");
+  let stand;
+  try {
+    stand = await ghRufen(
+      `/repos/${GH_BESITZER}/${GH_REPO}/contents/${GH_DATEI}`,
+    );
+  } catch (e) {
+    ghMelden('<span class="warn">Die Seite kommt nicht zu GitHub durch ('
+      + schutz(e.name + ": " + e.message) + ').</span> Druck einmal auf '
+      + "<b>Verbindung testen</b> \u2014 das sagt, woran es liegt.");
+    return;
+  }
+
+  if (!stand.ok) {
+    ghMelden('<span class="warn">Nicht gespeichert. '
+      + schutz(ghFehlerText(stand)) + "</span>");
+    return;
+  }
+
+  const altText = ausBase64(stand.daten.content);
+  const sha = stand.daten.sha;
+  const bekannt = fachLesen(SHA_FACH);
+  const fremd = bekannt && bekannt !== sha;
+
+  const zeilen = ghUnterschiede(altText, obj);
+  if (zeilen && zeilen.length === 0 && !fremd) {
+    fachSchreiben(SHA_FACH, sha);
+    ghMelden('<span class="ok">Nichts zu tun — auf GitHub steht '
+      + "schon genau dieser Stand.</span>");
+    return;
+  }
+
+  ghFertig = { text, sha };
+
+  const liste = zeilen === null
+    ? '<li>Die Datei auf GitHub liess sich nicht lesen — sie wird '
+      + "vollstaendig ersetzt.</li>"
+    : zeilen.map((z) => `<li><b>Tag ${z.tag}</b> <span class="felder">· `
+        + schutz(z.felder.map((k) => FELD_NAME[k] || k).join(", "))
+        + "</span></li>").join("");
+
+  const warnung = fremd
+    ? '<div class="gh-block"><h4>Achtung</h4><p class="hilfe">Die Datei auf '
+      + "GitHub wurde <b>seit deinem letzten Laden geaendert</b> — von "
+      + "einem anderen Geraet oder im GitHub-Editor. Die Werkstatt kennt "
+      + "diesen Stand nicht. Wenn du jetzt speicherst, wird diese Aenderung "
+      + "<b>ueberschrieben</b>.<br>Sicherer: oben <b>Stand laden</b> "
+      + "druecken — das holt den GitHub-Stand in die Werkstatt.</p></div>"
+    : "";
+
+  ghBlock(warnung
+    + '<div class="gh-block"><h4>Das aendert sich</h4><ul>' + liste + "</ul>"
+    + '<p style="margin-top:12px">'
+    + `<button class="haupt" id="btnSpeichernJetzt">${fremd
+        ? "Trotzdem speichern" : "Jetzt speichern"}</button> `
+    + '<button class="klein" id="btnAbbrechenGh">Abbrechen</button></p></div>');
+
+  ghMelden(zeilen === null
+    ? "Bereit."
+    : `${zeilen.length} Tuerchen aendern sich. Schau drueber und bestaetige.`);
+}
+
+/** Schritt 2: wirklich schreiben. */
+async function ghSchreiben() {
+  if (!ghFertig) return;
+  const knopf = $("#btnSpeichernJetzt");
+  if (knopf) { knopf.disabled = true; knopf.textContent = "Speichert …"; }
+  ghMelden("Speichert …");
+
+  let antwort;
+  try {
+    antwort = await ghRufen(
+      `/repos/${GH_BESITZER}/${GH_REPO}/contents/${GH_DATEI}`,
+      {
+        art: "PUT",
+        koerper: {
+          message: "Tuerchen-Inhalte aus der Werkstatt",
+          content: nachBase64(ghFertig.text),
+          sha: ghFertig.sha,
+          branch: "main",
+        },
+      },
+    );
+  } catch (e) {
+    ghMelden('<span class="warn">Keine Verbindung. Nichts gespeichert.</span>');
+    if (knopf) { knopf.disabled = false; knopf.textContent = "Jetzt speichern"; }
+    return;
+  }
+
+  if (antwort.status === 409 || antwort.status === 422) {
+    ghBlock("");
+    ghFertig = null;
+    ghMelden('<span class="warn">Nicht gespeichert: Die Datei hat sich '
+      + "gerade eben geaendert. Druecke noch einmal auf "
+      + "<b>Auf GitHub speichern</b> — dann siehst du den neuen "
+      + "Stand.</span>");
+    return;
+  }
+  if (!antwort.ok) {
+    ghMelden('<span class="warn">Nichts gespeichert. '
+      + schutz(ghFehlerText(antwort)) + "</span>");
+    if (knopf) { knopf.disabled = false; knopf.textContent = "Jetzt speichern"; }
+    return;
+  }
+
+  fachSchreiben(SHA_FACH, antwort.daten.content && antwort.daten.content.sha);
+  ghFertig = null;
+  ghBlock("");
+  ghMelden('<span class="ok">Gespeichert.</span> GitHub Pages braucht jetzt '
+    + "<b>etwa eine Minute</b>, bis die App den neuen Stand bekommt. "
+    + "Danach in der App: Einstellungen → <b>Stand der Inhalte</b> "
+    + "antippen.");
+}
+
+/** Testet erst den Browser-Weg, dann den Schluessel. */
+// Wenn der Browser eine Verbindung per Sicherheitsregel abwuergt, meldet
+// er das hier -- das unterscheidet "verboten" von "kaputt".
+const cspVerstoesse = [];
+document.addEventListener("securitypolicyviolation", (e) => {
+  cspVerstoesse.push(`${e.blockedURI || "?"} (${e.violatedDirective || "?"})`);
+});
+
+/** Ein einzelner Versuch, mit genau diesen Kopfzeilen. */
+async function ghVersuch(name, kopf) {
+  try {
+    const antwort = await fetch(`${GH_API}/repos/${GH_BESITZER}/${GH_REPO}`,
+      { headers: kopf, cache: "no-store" });
+    return { name, ok: true, status: antwort.status };
+  } catch (e) {
+    return { name, ok: false, grund: `${e.name}: ${e.message}` };
+  }
+}
+
+async function ghTesten() {
+  ghBlock("");
+  ghMelden("Teste …");
+
+  cspVerstoesse.length = 0;
+  const schluessel = fachLesen(SCHLUESSEL_FACH);
+  const hatSchluessel = Boolean(schluessel);
+
+  // Drei Versuche, vom einfachsten zum anspruchsvollsten. Welcher kippt,
+  // sagt, woran es liegt.
+  const versuche = [await ghVersuch("ganz nackt", undefined)];
+  versuche.push(await ghVersuch("mit Accept-Kopfzeile",
+    { Accept: "application/vnd.github+json" }));
+  if (hatSchluessel) {
+    versuche.push(await ghVersuch("mit Schluessel", {
+      Accept: "application/vnd.github+json",
+      Authorization: "Bearer " + schluessel,
+    }));
+  }
+
+  const zeilen = versuche.map((v) => `<li><b>${schutz(v.name)}</b> \u00b7 `
+    + (v.ok ? `kommt durch (${v.status})`
+            : `<span class="warn">blockiert</span> \u2014 ${schutz(v.grund)}`)
+    + "</li>").join("");
+  const gesperrt = cspVerstoesse.length
+    ? '<p class="hilfe"><b>Vom Browser gesperrt:</b> '
+      + schutz(cspVerstoesse.join(", ")) + "</p>"
+    : "";
+  ghBlock('<div class="gh-block"><h4>Was ich probiert habe</h4><ul>'
+    + zeilen + "</ul>" + gesperrt + "</div>");
+
+  if (!versuche[0].ok) {
+    ghMelden('<span class="warn">Die Seite kommt gar nicht erst zu GitHub '
+      + "durch.</span> Nimm bitte die Notloesung weiter unten und zeig mir, "
+      + "was im Kasten steht.");
+    return;
+  }
+  const gestolpert = versuche.find((v) => !v.ok);
+  if (gestolpert) {
+    ghMelden('<span class="warn">Bis \u201e' + schutz(gestolpert.name)
+      + "\u201c bricht es ab.</span> Zeig mir den Kasten \u2014 bis dahin "
+      + "die Notloesung weiter unten.");
+    return;
+  }
+
+  const antwort = await ghRufen(`/repos/${GH_BESITZER}/${GH_REPO}`);
+  if (!antwort.ok) {
+    ghMelden('<span class="warn">' + schutz(ghFehlerText(antwort)) + "</span>");
+    return;
+  }
+  if (!hatSchluessel) {
+    ghBlock("");
+    ghMelden('<span class="ok">Die Verbindung steht.</span> Jetzt noch den '
+      + "Schluessel eintragen und auf <b>Merken</b> druecken.");
+    return;
+  }
+  ghBlock("");
+  const darfSchreiben = antwort.daten && antwort.daten.permissions
+    && antwort.daten.permissions.push;
+  ghMelden(darfSchreiben
+    ? '<span class="ok">Alles bereit.</span> Verbindung steht, Schluessel '
+      + "gilt, Schreibrecht ist da."
+    : '<span class="warn">Verbindung und Schluessel sind in Ordnung, aber '
+      + "GitHub meldet <b>kein Schreibrecht</b>. Im Schluessel muss "
+      + "\u201eContents\u201c auf \u201eRead and write\u201c stehen.</span>");
+}
+
+// --- Dateien hochladen ----------------------------------------------------
+
+function sauberName(name) {
+  return String(name).toLowerCase()
+    .replace(/[ä]/g, "ae").replace(/[ö]/g, "oe")
+    .replace(/[ü]/g, "ue").replace(/[ß]/g, "ss")
+    .replace(/[^a-z0-9._-]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "datei";
+}
+
+/** Grosse Bilder kleiner rechnen -- sonst laedt Kathi Megabytes. */
+async function bildVerkleinern(datei, maxKante = 1600) {
+  if (!/^image\/(jpeg|png|webp)$/.test(datei.type)) return datei;
+  if (datei.size <= 900000) return datei;
+
+  const url = URL.createObjectURL(datei);
+  try {
+    const bild = await new Promise((gut, schlecht) => {
+      const i = new Image();
+      i.onload = () => gut(i);
+      i.onerror = schlecht;
+      i.src = url;
+    });
+    const faktor = Math.min(1, maxKante / Math.max(bild.width, bild.height));
+    const leinwand = document.createElement("canvas");
+    leinwand.width = Math.max(1, Math.round(bild.width * faktor));
+    leinwand.height = Math.max(1, Math.round(bild.height * faktor));
+    leinwand.getContext("2d").drawImage(bild, 0, 0, leinwand.width, leinwand.height);
+    const klecks = await new Promise((g) => leinwand.toBlob(g, "image/jpeg", 0.85));
+    if (!klecks || klecks.size >= datei.size) return datei;
+    return new File([klecks], datei.name.replace(/\.[^.]+$/, "") + ".jpg",
+      { type: "image/jpeg" });
+  } catch (e) {
+    return datei;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+const alsBase64 = (datei) => new Promise((gut, schlecht) => {
+  const leser = new FileReader();
+  leser.onload = () => gut(String(leser.result).split(",")[1] || "");
+  leser.onerror = schlecht;
+  leser.readAsDataURL(datei);
+});
+
+/**
+ * Laedt eine Datei in bilder/ bzw. audio/ und gibt den Dateinamen zurueck.
+ * Wirft mit einer lesbaren Meldung, wenn etwas schiefgeht.
+ */
+async function dateiHochladen(datei, ordner, melden) {
+  if (!fachLesen(SCHLUESSEL_FACH)) {
+    throw new Error("Erst den GitHub-Schluessel eintragen (ganz unten).");
+  }
+
+  melden("Bereite vor …");
+  const fertig = ordner === "audio" ? datei : await bildVerkleinern(datei);
+  if (fertig.size > 20000000) {
+    throw new Error("Die Datei ist groesser als 20 MB — das ist zu viel.");
+  }
+
+  const name = sauberName(fertig.name);
+  const pfad = `${ordner}/${name}`;
+
+  melden("Laedt hoch …");
+  const vorhanden = await ghRufen(
+    `/repos/${GH_BESITZER}/${GH_REPO}/contents/${pfad}`);
+  const sha = vorhanden.ok && vorhanden.daten ? vorhanden.daten.sha : undefined;
+
+  const antwort = await ghRufen(
+    `/repos/${GH_BESITZER}/${GH_REPO}/contents/${pfad}`,
+    {
+      art: "PUT",
+      koerper: {
+        message: `Datei ${pfad} aus der Werkstatt`,
+        content: await alsBase64(fertig),
+        branch: "main",
+        ...(sha ? { sha } : {}),
+      },
+    },
+  );
+
+  if (!antwort.ok) throw new Error(ghFehlerText(antwort));
+
+  const kleiner = fertig !== datei
+    ? ` (verkleinert auf ${Math.round(fertig.size / 1024)} kB)` : "";
+  return { name, hinweis: `${name} ist oben${kleiner}.` };
+}
+
+/** Haengt an ein Dateifeld die Rueckmeldung. */
+function hochladeMeldung(el, text, art) {
+  let zeile = el.parentElement.querySelector(".hochladen-stand");
+  if (!zeile) {
+    zeile = document.createElement("span");
+    zeile.className = "hochladen-stand stand";
+    el.parentElement.appendChild(zeile);
+  }
+  zeile.innerHTML = art ? `<span class="${art}">${schutz(text)}</span>`
+                        : schutz(text);
+}
+
+async function dateifeldBehandeln(el) {
+  const datei = el.files && el.files[0];
+  if (!datei) return;
+  const t = tage[gewaehlt - 1];
+  const feld = el.dataset.hochladen;
+  const personNr = el.dataset.leutebild;
+  const ordner = feld === "audio_url" ? "audio" : "bilder";
+
+  try {
+    const { name, hinweis } = await dateiHochladen(datei, ordner,
+      (m) => hochladeMeldung(el, m));
+    if (personNr !== undefined) {
+      const liste = leuteVon(t);
+      const j = Number(personNr);
+      while (liste.length <= j) liste.push({ name: "", bild: "" });
+      liste[j].bild = name;
+    } else {
+      t[feld] = name;
+    }
+    sichern();
+    nurSpalte();
+    melden(`<span class="ok">${schutz(hinweis)}</span>`);
+  } catch (e) {
+    hochladeMeldung(el, e.message || "Hat nicht geklappt.", "warn");
+  }
+}
+
+// --- Ereignisse der GitHub-Karte -----------------------------------------
+
+$("#token").value = fachLesen(SCHLUESSEL_FACH);
+if (fachLesen(SCHLUESSEL_FACH)) {
+  ghMelden("Schluessel liegt in diesem Browser bereit.");
+}
+
+$("#btnTokenMerken").addEventListener("click", () => {
+  const wert = $("#token").value.trim();
+  if (!wert) {
+    ghMelden('<span class="warn">Da steht nichts drin.</span>');
+    return;
+  }
+  fachSchreiben(SCHLUESSEL_FACH, wert);
+  ghMelden('<span class="ok">Gemerkt — nur in diesem Browser.</span> '
+    + "Druck einmal auf <b>Verbindung testen</b>.");
+});
+
+$("#btnTokenWeg").addEventListener("click", () => {
+  fachSchreiben(SCHLUESSEL_FACH, "");
+  fachSchreiben(SHA_FACH, "");
+  $("#token").value = "";
+  ghBlock("");
+  ghFertig = null;
+  ghMelden("Schluessel geloescht. Aus diesem Browser ist er weg.");
+});
+
+$("#btnPruefen").addEventListener("click", ghTesten);
+$("#btnSpeichern").addEventListener("click", ghVorbereiten);
+
+$("#ghDiff").addEventListener("click", (e) => {
+  if (e.target.id === "btnSpeichernJetzt") ghSchreiben();
+  if (e.target.id === "btnAbbrechenGh") {
+    ghFertig = null;
+    ghBlock("");
+    ghMelden("Abgebrochen. Nichts gespeichert.");
+  }
+});
+
+$("#spalte").addEventListener("change", (e) => {
+  if (e.target.matches("input[type=file]")) dateifeldBehandeln(e.target);
+});
+
+
+// --- Start ---------------------------------------------------------------
+
+/** Beim allerersten Oeffnen steht der Plan gleich in den Feldern.
+    Julian wollte nicht erst einen Knopf druecken muessen. */
+function planEinsetzen() {
+  for (let nr = 1; nr <= 24; nr++) planUebernehmen(nr);
+  for (const name of PLAN_OFFEN) if (!vorrat.includes(name)) vorrat.push(name);
+}
+
+// Diese Fassung laeuft als normale Seite auf GitHub Pages, nicht als
+// Artifact. Es gibt also keine Artifact-Datenbank; der Entwurf liegt im
+// localStorage dieses Browsers. Das genuegt, weil der **echte** Stand
+// jetzt in der content.json auf GitHub steht -- und die laesst sich von
+// jedem Geraet laden.
+
+const hatEntwurf = wiederholen();
+zeichnen();
+
+(async () => {
+  if (hatEntwurf) {
+    melden("Dein Entwurf aus diesem Browser. Mit <b>Stand laden</b> holst "
+      + "du den Stand von GitHub.");
+    return;
+  }
+  // Noch kein Entwurf in diesem Browser: den laufenden Stand von GitHub
+  // holen. So steht auf einem neuen Geraet sofort alles da.
+  await laden();
+
+  // Den Plan nur einsetzen, wenn auf GitHub noch nichts steht. Sonst
+  // wuerde ein frischer Browser Tage wieder fuellen, die absichtlich
+  // leer sind -- und der naechste Druck auf Speichern schriebe das fest.
+  const schonGefuellt = tage.some((t) => !leer(t.titel) || !leer(t.erinnerung));
+  for (const name of PLAN_OFFEN) if (!vorrat.includes(name)) vorrat.push(name);
+  if (!schonGefuellt) {
+    planEinsetzen();
+    melden('<span class="ok">Dein Plan steht in den Feldern. Leg los.</span>');
+  }
+  sichern();
+  zeichnen();
+})();
+</script>
+</body>
+</html>

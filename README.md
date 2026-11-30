@@ -5,7 +5,16 @@ GitHub Pages ausgeliefert; die App laedt `content.json` bei jedem Start neu.
 
 ## Am einfachsten: die Tuerchen-Werkstatt
 
-<https://claude.ai/artifact/LPPcpgF112qsawmimtfXCJ>
+**<https://juliii161-cyber.github.io/adventskalender-inhalte/werkstatt/>**
+
+Die Seite liegt in diesem Repo unter `werkstatt/index.html` und wird ueber
+GitHub Pages ausgeliefert. Laptop und Handy, einfach die Adresse aufrufen.
+
+> Die aeltere Fassung als Claude-Artifact
+> (<https://claude.ai/artifact/LPPcpgF112qsawmimtfXCJ>) kann **nicht**
+> speichern: Ein Artifact laeuft in einem abgeschotteten Rahmen, der gar
+> keine Abrufe nach aussen zulaesst -- auch nicht zu GitHub. Genau darum
+> steht die Werkstatt jetzt hier.
 
 Dort stehen alle 24 Tuerchen als Kalender, mit Vorschau, wie es bei Kathi
 aussieht. Ausfuellen und unten auf **Auf GitHub speichern** druecken -
@@ -23,6 +32,15 @@ jeweiligen Feld auf "Datei auswaehlen", fertig. Der Dateiname traegt sich
 selbst ein, grosse Bilder werden vorher verkleinert.
 
 Die Notloesung bleibt: Text kopieren und hier im GitHub-Editor einsetzen.
+
+**Der Entwurf liegt im localStorage des Browsers**, in dem du arbeitest.
+Auf einem anderen Geraet holt die Werkstatt beim ersten Oeffnen den Stand
+aus `content.json` -- der ist also die eigentliche Quelle, nicht der
+Entwurf.
+
+Die Seite traegt `noindex`, taucht also nicht in Suchmaschinen auf. Wer
+die Adresse kennt, kann sie aber oeffnen: Das Repo ist oeffentlich, und
+die Planungsnotizen (Preise, wer zahlt) stehen mit drin.
 
 ## Wie es benutzt wird
 
