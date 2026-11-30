@@ -1446,6 +1446,51 @@ async function laden() {
   }
 }
 
+/**
+ * Vergleicht den Entwurf dieses Browsers mit dem Stand auf GitHub.
+ *
+ * Der Entwurf liegt **pro Browser** im localStorage -- zwischen Handy und
+ * Rechner wandert er nicht. Was wandert, ist die content.json auf GitHub.
+ * Ohne diesen Abgleich saesse man am Rechner vor einem alten Entwurf und
+ * wuesste es nicht. Geladen wird hier **nichts** von selbst: Das wuerde
+ * ungespeicherte Arbeit wegwerfen.
+ */
+async function abgleichPruefen() {
+  melden("Vergleiche mit GitHub \u2026");
+  let daten;
+  try {
+    const antwort = await fetch(QUELLE + "?frisch=" + Date.now(),
+      {cache: "no-store"});
+    if (!antwort.ok) throw new Error("HTTP " + antwort.status);
+    daten = await antwort.json();
+  } catch (e) {
+    melden("Dein Entwurf aus diesem Browser. GitHub war gerade nicht "
+      + "erreichbar, also ungepr\u00fcft.");
+    return;
+  }
+
+  const stand = schutz(daten.aktualisiert || "unbekannt");
+  const zeilen = ghUnterschiede(JSON.stringify(daten), ghInhaltBauen());
+
+  if (zeilen && !zeilen.length) {
+    melden(`<span class="ok">Alles im Einklang</span> \u2014 hier steht `
+      + `dasselbe wie auf GitHub (Stand ${stand}).`);
+    return;
+  }
+
+  const liste = (zeilen || []).map((z) => z.tag);
+  const welche = zeilen === null
+    ? "die Datei auf GitHub liess sich nicht lesen"
+    : "bei Tag " + (liste.length > 6
+        ? liste.slice(0, 6).join(", ") + " und " + (liste.length - 6) + " weiteren"
+        : liste.join(", "));
+  melden(`<span class="warn">Auf GitHub steht etwas anderes</span> als in `
+    + `deinem Entwurf hier \u2014 ${welche}. GitHub-Stand: ${stand}. `
+    + "Am anderen Ger\u00e4t gespeichert? Dann "
+    + '<button class="klein" id="btnLadenJetzt">GitHub-Stand laden</button> '
+    + "\u2014 das ersetzt den Entwurf hier.");
+}
+
 async function kopieren(wohin) {
   const text = $("#ausgabe").value;
   const sagen = (t, gut) => {
@@ -1462,6 +1507,9 @@ async function kopieren(wohin) {
 }
 
 $("#btnLaden").addEventListener("click", laden);
+$("#stand").addEventListener("click", (e) => {
+  if (e.target.id === "btnLadenJetzt") laden();
+});
 $("#btnKopieren").addEventListener("click", () => kopieren("#stand"));
 $("#btnKopieren2").addEventListener("click", () => kopieren("#kopierStand"));
 $("#btnPlanAlle").addEventListener("click", () => {
@@ -2031,8 +2079,8 @@ zeichnen();
 
 (async () => {
   if (hatEntwurf) {
-    melden("Dein Entwurf aus diesem Browser. Mit <b>Stand laden</b> holst "
-      + "du den Stand von GitHub.");
+    // Beim Oeffnen immer nachsehen, ob woanders gespeichert wurde.
+    await abgleichPruefen();
     return;
   }
   // Noch kein Entwurf in diesem Browser: den laufenden Stand von GitHub
