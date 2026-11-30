@@ -1,22 +1,24 @@
-
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-11-29",
+  "aktualisiert": "2026-11-30",
   "tuerchen": [
     {
       "tag": 1,
       "titel": "Freundschaftsarmband",
       "art": "versteckt",
-      "erinnerung": "Wo wir stadion waren wars schön",
-      "lied_link": "https://open.spotify.com/intl-de/track/1a5cMbltNrlb1Rb9sRLykO?si=b74c56b76b9742fe",
-      "text": "Yo das war mir wichtig, ich mag dich",
-      "hinweis": "Es liegt in Wessams Zimmer"
+      "erinnerung": "Ich fand das sehr schön, wie wir uns kennengelernt haben. Eigentlich hatten wir nie sowas wie ein DateDate. Wir haben wahnsinnig lang auf Bumble und dann auf Whatsapp geschrieben, bevor wir uns getroffen haben.  Als wir uns dann gesehen haben, war ich direkt bei dir daheim und hab herausgefunden, dass du mit Schmitt der Mensatester zsmlebst und du zwei andere Typen am daten bist und gerade heartbroken bist. Ich weiß nichtmehr viel von dem Treffen. Ich glaub wir sind erst mit Tee bei dir gewesen uns sind dann durch die Uni Grünanlage spaziert. Das Treffen war auch recht spontan. Wir haben uns irgendwie so ohne fettes Feuerwerk einfach nur getroffen und gelabert und ich hab mich sehr wohlgefühlt.",
+      "lied_link": "https://open.spotify.com/intl-de/track/5ReDr4dEyZKhdmk28jH92R?si=d6b652ac163341dd",
+      "lied_warum": "Ich hab dir dieses Lied für heute verlinkt. Das habe ich zum einen in der Zeit gehört, als wir uns April 2022 kennnengelernt haben, zum anderen hatte ich dir nach unserem ersten Treffen eine Playlist erstellt, die \"heartbroken Kathi\" hieß, wo es drinne ist.",
+      "text": "Was geht ab, Kathi? (jetzt musst du innerlich antworten: \"ja was geht ab, juli?\") Herzlich Willkommen zu deiner App! Ich hab hier viel Zeit und Mühe reingesteckt und hoffe du erfreust dich dran :) Zum Anfang will ich dir etwas geben, was mich schon meine Freundschaft  über mit dir verbunden hat. Du hast deinen Teil irgendwann mal verloren oder er ist kaputt gegangen. Hier ist aufjedenfall nochmal ein Teil und ein zweites gleich dazu. Mit dem Zweiten kannst du machen, was du willst, ich hab ja schon eins. Vielleicht gibst du es einer Person, die du genauso magst wie mich.",
+      "hinweis": "Das Ding liegt in Wessams Zimmer. Hintereste Schublade links."
     },
     {
       "tag": 2,
       "titel": "Lieblingschips",
-      "art": "versteckt"
+      "art": "versteckt",
+      "text": "yo lass wihnachtsmarkt",
+      "mitfinanziert_von": "Mama Lucia"
     },
     {
       "tag": 3,
@@ -27,7 +29,8 @@
     {
       "tag": 4,
       "titel": "Lesezeichen",
-      "art": "versteckt"
+      "art": "versteckt",
+      "mitfinanziert_von": "Mom"
     },
     {
       "tag": 5,
