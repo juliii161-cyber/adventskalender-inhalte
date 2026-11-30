@@ -344,6 +344,11 @@
     background: var(--altrosa); color: var(--creme); font-size: 12px;
     overflow: hidden; }
   .rund img { width: 100%; height: 100%; object-fit: cover; }
+  .v-grafik {
+    display: block; width: 100%; height: auto; margin: 12px 0 2px;
+    background: rgba(251,243,232,.06); border-radius: 14px;
+    border: 1px solid rgba(251,243,232,.14);
+  }
   .v-weiter { display: block; text-align: center; margin: 14px 0 2px; }
   .v-leute { display: flex; gap: 14px; flex-wrap: wrap; }
   .v-leute span { display: flex; flex-direction: row; align-items: center; gap: 7px;
@@ -1031,6 +1036,46 @@ function planUebernehmen(nr) {
 
 // --- Vorschau: Nachbau des Tuerchens ------------------------------------
 
+// Die beiden gezeichneten Bilder der App (art_grafik.dart), hier
+// vereinfacht als SVG. Sie muessen nicht pixelgleich sein -- sie sollen
+// zeigen, dass an dieser Stelle ein Bild steht und was darauf zu sehen ist.
+const ART_GRAFIK = {
+  versteckt: `<svg class="v-grafik" viewBox="0 0 220 96" role="img"
+      aria-label="Ein Geschenk schaut hinter einer Decke hervor, davor eine Lupe">
+    <rect x="118" y="30" width="44" height="38" rx="5" fill="#E8C4C7"/>
+    <rect x="137" y="30" width="6" height="38" fill="#D9B36C"/>
+    <rect x="118" y="46" width="44" height="6" fill="#D9B36C"/>
+    <path d="M140 30 q-14 -12 -3 -14 q7 -1 3 14 M140 30 q14 -12 3 -14 q-7 -1 -3 14"
+      fill="none" stroke="#D9B36C" stroke-width="3"/>
+    <path d="M78 96 L82 64 q22 -9 44 0 q20 8 44 -3 L170 96 Z" fill="#8A4F5D"/>
+    <circle cx="48" cy="42" r="17" fill="none" stroke="#E9D9C6" stroke-width="3"/>
+    <line x1="60" y1="54" x2="74" y2="68" stroke="#E9D9C6"
+      stroke-width="4" stroke-linecap="round"/>
+    <g fill="#D9B36C">
+      <circle cx="76" cy="56" r="2"/><circle cx="86" cy="58" r="2"/>
+      <circle cx="96" cy="60" r="2"/><circle cx="106" cy="62" r="2"/>
+    </g>
+  </svg>`,
+  mitbringen: `<svg class="v-grafik" viewBox="0 0 220 96" role="img"
+      aria-label="Ein Schlitten mit einem Geschenk darauf">
+    <g stroke="#D9B36C" stroke-width="3" stroke-linecap="round" fill="none">
+      <line x1="16" y1="34" x2="40" y2="34"/>
+      <line x1="16" y1="48" x2="36" y2="48"/>
+      <line x1="16" y1="62" x2="32" y2="62"/>
+      <path d="M74 80 L164 80 q18 0 17 -16 q-1 -13 -17 -10"/>
+      <line x1="84" y1="80" x2="84" y2="64"/>
+      <line x1="154" y1="80" x2="154" y2="64"/>
+      <line x1="74" y1="64" x2="166" y2="64"/>
+    </g>
+    <rect x="97" y="28" width="44" height="36" rx="5" fill="#E8C4C7"/>
+    <rect x="116" y="28" width="6" height="36" fill="#D9B36C"/>
+    <rect x="97" y="43" width="44" height="6" fill="#D9B36C"/>
+    <path d="M119 28 q-14 -11 -3 -13 q7 -1 3 13 M119 28 q14 -11 3 -13 q-7 -1 -3 13"
+      fill="none" stroke="#D9B36C" stroke-width="3"/>
+  </svg>`,
+};
+
+
 /** Was auf dem Knopf unter dem Geschenk steht -- wie in der App. */
 function weiterText(t) {
   const lied = !leer(t.lied_link) || !leer(t.lied_warum);
@@ -1072,16 +1117,21 @@ function vorschauHtml(t, i) {
     versteckt: "⌕ VERSTECKT BEI DIR ZU HAUSE",
     mitbringen: "⌘ BRINGE ICH DIR MIT",
   }[t.art || "digital"]}</p>`);
-  if (!leer(t.text)) gabe.push(`<p>${schutz(t.text)}</p>`);
-  if (!leer(t.bild_url)) gabe.push('<div class="v-bild">Bild</div>');
-  if (!leer(t.audio_url) && t.art === "digital") {
-    gabe.push('<p class="v-knopf">▶ Aufnahme abspielen</p>');
-  }
+
+  // Die gezeichnete Grafik der App, vereinfacht nachgebaut. Direkt
+  // darunter, was sie verspricht (Julian, 30.11.).
+  if (ART_GRAFIK[t.art]) gabe.push(ART_GRAFIK[t.art]);
   if (!leer(t.hinweis) && t.art === "versteckt") {
     gabe.push(kasten("", "⌕ WO ES LIEGT", `<p>${schutz(t.hinweis)}</p>`));
   }
   if (!leer(t.datum_uebergabe) && t.art === "mitbringen") {
     gabe.push(kasten("", "⌘ BEKOMMST DU AM", `<p>${schutz(t.datum_uebergabe)}</p>`));
+  }
+
+  if (!leer(t.text)) gabe.push(`<p>${schutz(t.text)}</p>`);
+  if (!leer(t.bild_url)) gabe.push('<div class="v-bild">Bild</div>');
+  if (!leer(t.audio_url) && t.art === "digital") {
+    gabe.push('<p class="v-knopf">▶ Aufnahme abspielen</p>');
   }
   if (!leer(t.link) && t.art === "digital") {
     gabe.push('<p class="v-knopf">↗ Öffnen</p>');
