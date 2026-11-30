@@ -197,7 +197,32 @@
     font: inherit; width: 100%; background: var(--grund); color: var(--schrift);
     border: 1px solid var(--rand); border-radius: 10px; padding: 8px 10px;
   }
-  textarea { resize: vertical; min-height: 62px; }
+  textarea { resize: vertical; min-height: 110px; line-height: 1.55; }
+
+  /* --- Die drei Schritte, wie im Tuerchen --- */
+  #felder { margin-top: 4px; }
+  .schritt {
+    margin-top: 20px; padding: 12px 15px;
+    border: 1px dashed var(--rand-stark); border-radius: 14px;
+    background: var(--vertieft);
+  }
+  .schritt p { margin: 0; }
+  .gruppe > h4, .schritt > h4 {
+    display: flex; align-items: center; gap: 9px;
+    margin: 0 0 4px; font-family: var(--anzeige);
+    font-size: 19px; font-weight: 700; color: var(--beere);
+  }
+  .gruppe > h4 .nr, .schritt > h4 .nr {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--altrosa); color: var(--grund);
+    font-family: var(--text); font-size: 12.5px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pfeil {
+    margin: 16px 0 0; text-align: center; font-size: 13px;
+    color: var(--leise);
+  }
+  .pfeil b { color: var(--schrift); }
   .gruppe { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--rand); }
   .gruppe h4 {
     margin: 10px 0 0; font-family: var(--anzeige);
@@ -437,7 +462,10 @@
   <div class="vorrat" id="vorrat"></div>
 
   <div class="buehne">
-    <main id="kalender"></main>
+    <main>
+      <div id="kalender"></div>
+      <div id="felder"></div>
+    </main>
     <aside class="spalte" id="spalte"></aside>
   </div>
 
@@ -516,12 +544,13 @@ const PLAN_STAND = "25. November";
 const FELDER = [
   // gruppe: "person" = vor dem Geschenk, "gabe" = das Geschenk selbst
   // nur: bei welchen Arten das Feld ueberhaupt Sinn hat (leer = immer)
-  {k:"erinnerung", l:"Für dich", art:"lang", gruppe:"person",
-   h:"Eine Erinnerung, oder etwas, das du an ihr magst. Steht ganz oben, vor dem Lied und vor dem Geschenk."},
+  // Reihenfolge wie in der App: erst das Lied, dann „Für dich“.
   {k:"lied_link", l:"Lied — Spotify-Link", art:"text", gruppe:"person",
    h:"In Spotify: Lied → ⋯ → Teilen → Link kopieren. Titel und Interpret sieht sie dort ohnehin."},
   {k:"lied_warum", l:"Lied — warum dieses", art:"lang", gruppe:"person",
    h:"Der eigentliche Grund. Das ist der Teil, der zählt."},
+  {k:"erinnerung", l:"Für dich", art:"lang", gruppe:"person",
+   h:"Eine Erinnerung, oder etwas, das du an ihr magst. Steht unter dem Lied, ganz am Ende des Türchens."},
 
   {k:"titel", l:"Überschrift", art:"text", gruppe:"gabe",
    h:"Was es ist. Sieht Kathi normalerweise erst am Folgetag."},
@@ -608,6 +637,17 @@ const ANLAESSE = {6:"Nikolaus & 2. Advent", 9:"Dein Geburtstag",
   10:"Sauna-Tag", 13:"3. Advent", 20:"4. Advent", 24:"Heiligabend"};
 const SYMBOLE = {6:"\u{1F97F}", 9:"\u{1F382}", 10:"\u{1F9D8}",
   13:"\u{1F56F}", 20:"\u{1F56F}", 24:"⭐"};
+// Welche Oeffnungsanimation an welchem Tag laeuft (wie oeffner_auswahl.dart).
+const EFFEKTE = ["Klappe", "Geschenkpapier aufreißen", "Rubbellos freirubbeln",
+  "Umschlag öffnen", "Schneekugel schütteln", "Konfetti", "Schleife aufziehen",
+  "Vorhang"];
+const BESONDERE_EFFEKTE = {
+  9: "Geburtstagstorte — Kerzen auspusten",
+  10: "Beschlagene Saunascheibe — freiwischen",
+  24: "Das große Finale",
+};
+const effektFuer = (nr) => BESONDERE_EFFEKTE[nr] || EFFEKTE[(nr - 1) % 8];
+
 const WT = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 const WOCHEN = [
   {titel:"Woche 1", tage:[1,2,3,4,5,6], vorlauf:1},
@@ -792,86 +832,121 @@ function kalenderZeichnen() {
 }
 
 // --- Seitenspalte: Vorschau + Felder -------------------------------------
+// --- Rechte Spalte: nur die Vorschau ----------------------------------
+
 function spalteZeichnen() {
+  const nr = gewaehlt;
+  const t = tage[nr - 1];
+  $("#spalte").innerHTML = `
+    <div class="karte">
+      <h3>Was Kathi sieht</h3>
+      ${vorschauHtml(t, nr - 1)}
+    </div>
+    ${planKarte(nr)}`;
+}
+
+// --- Die Felder: in der Reihenfolge, wie das Tuerchen ablaeuft ---------
+//
+// Julians Wunsch vom 30.11.: Vorschau und Felder getrennt, die Felder
+// breit genug fuer lange Texte, und angeordnet wie die Dramaturgie in der
+// App: Animation, Geschenk, Knopf, dann Lied und "Fuer dich".
+
+function feldHtml(f, t, nr) {
+  if (f.art === "leute") return leuteHtml(f, t);
+  const wert = schutz(t[f.k] || "");
+  const eingabe = f.art === "lang"
+    ? `<textarea id="${f.k}-${nr}" data-feld="${f.k}">${wert}</textarea>`
+    : `<input type="text" id="${f.k}-${nr}" data-feld="${f.k}" value="${wert}">`;
+  let extra = "";
+  if (f.art === "bild") {
+    const ziel = f.k === "audio_url" ? LADEN_AUDIO : LADEN_BILDER;
+    const nimmt = f.k === "audio_url" ? "audio/*" : "image/*";
+    extra = `<p class="hochladen">
+        <input type="file" accept="${nimmt}" data-hochladen="${f.k}"
+          aria-label="Datei hochladen">
+      </p>
+      <p class="hilfe">Direkt von hier hochladen — der Dateiname
+        traegt sich dann selbst ein. Oder
+        <a href="${ziel}" target="_blank" rel="noopener">bei GitHub
+        ablegen</a> und den Namen hier eintippen.</p>`
+      + (leer(t[f.k]) ? ""
+        : `<p class="hilfe">Wird daraus: <code>${schutz(volleAdresse(t[f.k], f.k))}</code></p>`);
+  }
+  return `<div class="feld"><label for="${f.k}-${nr}">${f.l}</label>
+      <p class="hilfe">${f.h}</p>${eingabe}${extra}</div>`;
+}
+
+function leuteHtml(f, t) {
+  const liste = leuteVon(t);
+  const zeilen = liste.map((p, j) => `
+    <div class="person">
+      <span class="rund">${p.bild
+        ? `<img src="${schutz(volleAdresse(p.bild, "bild_url"))}" alt="">`
+        : schutz(kuerzel(p.name))}</span>
+      <input type="text" data-leute="name" data-nr="${j}"
+        value="${schutz(p.name)}" placeholder="Name" aria-label="Name">
+      <input type="text" data-leute="bild" data-nr="${j}"
+        value="${schutz(p.bild)}" placeholder="Foto (Dateiname)" aria-label="Foto">
+      <button class="klein" data-leuteweg="${j}" aria-label="Entfernen">✕</button>
+    </div>
+    <p class="hochladen">
+      <input type="file" accept="image/*" data-hochladen="bild"
+        data-leutebild="${j}"
+        aria-label="Foto fuer ${schutz(p.name) || "diese Person"} hochladen">
+    </p>`).join("");
+  return `<div class="feld"><label>${f.l}</label>
+    <p class="hilfe">${f.h}</p>
+    ${zeilen}
+    <p class="hilfe">
+      <button class="klein" data-leuteplus="1">+ Person</button>
+      &nbsp;Foto mit <b>Datei auswählen</b> direkt hochladen —
+      der Name traegt sich selbst ein.</p>
+  </div>`;
+}
+
+/** Passt die Hoehe eines Textfeldes an seinen Inhalt an. */
+function hoeheAnpassen(el) {
+  el.style.height = "auto";
+  el.style.height = Math.min(el.scrollHeight + 4, 620) + "px";
+}
+
+function felderZeichnen() {
   const nr = gewaehlt;
   const t = tage[nr - 1];
   const i = nr - 1;
 
-  const feldHtml = (f) => {
-    if (f.art === "leute") return leuteHtml(f, t);
-    const wert = schutz(t[f.k] || "");
-    const eingabe = f.art === "lang"
-      ? `<textarea id="${f.k}-${nr}" data-feld="${f.k}">${wert}</textarea>`
-      : `<input type="text" id="${f.k}-${nr}" data-feld="${f.k}" value="${wert}">`;
-    let extra = "";
-    if (f.art === "bild") {
-      const ziel = f.k === "audio_url" ? LADEN_AUDIO : LADEN_BILDER;
-      const nimmt = f.k === "audio_url" ? "audio/*" : "image/*";
-      extra = `<p class="hochladen">
-          <input type="file" accept="${nimmt}" data-hochladen="${f.k}"
-            aria-label="Datei hochladen">
-        </p>
-        <p class="hilfe">Direkt von hier hochladen \u2014 der Dateiname
-          traegt sich dann selbst ein. Oder
-          <a href="${ziel}" target="_blank" rel="noopener">bei GitHub
-          ablegen</a> und den Namen hier eintippen.</p>`
-        + (leer(t[f.k]) ? ""
-          : `<p class="hilfe">Wird daraus: <code>${schutz(volleAdresse(t[f.k], f.k))}</code></p>`);
-    }
-    return `<div class="feld"><label for="${f.k}-${nr}">${f.l}</label>
-        <p class="hilfe">${f.h}</p>${eingabe}${extra}</div>`;
-  };
-  const leuteHtml = (f, t) => {
-    const liste = leuteVon(t);
-    const zeilen = liste.map((p, j) => `
-      <div class="person">
-        <span class="rund">${p.bild
-          ? `<img src="${schutz(volleAdresse(p.bild, "bild_url"))}" alt="">`
-          : schutz(kuerzel(p.name))}</span>
-        <input type="text" data-leute="name" data-nr="${j}"
-          value="${schutz(p.name)}" placeholder="Name" aria-label="Name">
-        <input type="text" data-leute="bild" data-nr="${j}"
-          value="${schutz(p.bild)}" placeholder="Foto (Dateiname)" aria-label="Foto">
-        <button class="klein" data-leuteweg="${j}" aria-label="Entfernen">\u2715</button>
-      </div>
-      <p class="hochladen">
-        <input type="file" accept="image/*" data-hochladen="bild"
-          data-leutebild="${j}"
-          aria-label="Foto fuer ${schutz(p.name) || "diese Person"} hochladen">
-      </p>`).join("");
-    return `<div class="feld"><label>${f.l}</label>
-      <p class="hilfe">${f.h}</p>
-      ${zeilen}
-      <p class="hilfe">
-        <button class="klein" data-leuteplus="1">+ Person</button>
-        &nbsp;Foto mit <b>Datei ausw\u00e4hlen</b> direkt hochladen \u2014
-        der Name traegt sich selbst ein.</p>
-    </div>`;
-  };
-  const gruppe = (name, titel) => {
-    const felder = FELDER.filter(f => f.gruppe === name && passt(f, t.art));
-    return felder.length
-      ? `<div class="gruppe"><h4>${titel}</h4>${felder.map(feldHtml).join("")}</div>`
-      : "";
+  const gruppe = (name, zahl, titel, unter) => {
+    const felder = FELDER.filter((f) => f.gruppe === name && passt(f, t.art));
+    if (!felder.length) return "";
+    return `<div class="gruppe">
+        <h4><span class="nr">${zahl}</span>${titel}</h4>
+        <p class="hilfe">${unter}</p>
+        ${felder.map((f) => feldHtml(f, t, nr)).join("")}
+      </div>`;
   };
 
-  $("#spalte").innerHTML = `
+  // Der Knopf zwischen Geschenk und Persoenlichem -- genau wie in der App.
+  const hatPersoenliches = !leer(t.lied_link) || !leer(t.lied_warum)
+    || !leer(t.erinnerung);
+  const uebergang = hatPersoenliches
+    ? `<p class="pfeil">↓ Knopf: <b>${schutz(
+        weiterText(t).replace(/^\S+\s/, ""))}</b></p>`
+    : '<p class="pfeil">↓ Ohne Lied und Text gibt es hier <b>keinen '
+      + "Knopf</b> — das Türchen endet beim Geschenk.</p>";
+
+  $("#felder").innerHTML = `
     <div class="karte">
       <div class="tagkopf">
         <b>${nr}. Dezember</b>
         <span>${WT[new Date(2026, 11, nr).getDay()]}${
-          ANLAESSE[nr] ? " · " + schutz(ANLAESSE[nr]) : ""} · geht auf um ${ZEITEN[i]}</span>
+          ANLAESSE[nr] ? " · " + schutz(ANLAESSE[nr]) : ""
+        } · geht auf um ${ZEITEN[i]}</span>
         <span class="blaettern">
           <button class="klein" data-sprung="-1" aria-label="Tag zurück">‹</button>
           <button class="klein" data-sprung="1" aria-label="Tag vor">›</button>
         </span>
       </div>
-      <h3>Was Kathi sieht</h3>
-      ${vorschauHtml(t, i)}
-    </div>
 
-    <div class="karte">
-      <h3>Felder</h3>
       <div class="feld">
         <label for="art-${nr}">Art</label>
         <p class="hilfe">Bestimmt, welche Geschenk-Felder auftauchen.</p>
@@ -881,20 +956,32 @@ function spalteZeichnen() {
           <option value="mitbringen">Bringe ich ihr mit</option>
         </select>
       </div>
-      ${gruppe("person", "1 · Erst das Persönliche")}
-      ${gruppe("gabe", "2 · Dann das Geschenk")}
+
+      <div class="schritt">
+        <h4><span class="nr">1</span>Die Animation</h4>
+        <p class="hilfe">An diesem Tag: <b>${schutz(effektFuer(nr))}</b>.
+          Läuft von selbst, hier ist nichts einzutragen.</p>
+      </div>
+
+      ${gruppe("gabe", 2, "Das Geschenk",
+        "Das sieht sie direkt nach der Animation.")}
+
       <div class="schalter">
         <input type="checkbox" id="sofort-${nr}" data-feld="titel_sofort"
           ${t.titel_sofort ? "checked" : ""}>
         <span><b>Überschrift schon am Tag selbst zeigen.</b>
           Sonst sieht Kathi sie erst am Folgetag.</span>
       </div>
-    </div>
 
-    ${planKarte(nr)}`;
+      ${uebergang}
+
+      ${gruppe("person", 3, "Lied und „Für dich“",
+        "Kommt nach dem Geschenk, wenn sie auf den Knopf tippt.")}
+    </div>`;
 
   const wahl = $(`#art-${nr}`);
   if (wahl) wahl.value = t.art || "digital";
+  $("#felder").querySelectorAll("textarea").forEach(hoeheAnpassen);
 }
 
 function planKarte(nr) {
@@ -1214,10 +1301,15 @@ function zeichnen() {
   kalenderZeichnen();
   vorratZeichnen();
   spalteZeichnen();
+  felderZeichnen();
   ausgabeSchreiben();
   ziehenVerdrahten();
 }
-function nurSpalte() { spalteZeichnen(); ausgabeSchreiben(); }
+function nurSpalte() {
+  spalteZeichnen();
+  felderZeichnen();
+  ausgabeSchreiben();
+}
 
 // --- Ereignisse ----------------------------------------------------------
 $("#kalender").addEventListener("click", (e) => {
@@ -1228,11 +1320,11 @@ $("#kalender").addEventListener("click", (e) => {
   gewaehlt = Number(kachel.dataset.tag);
   zeichnen();
   if (window.innerWidth <= 1040) {
-    $("#spalte").scrollIntoView({behavior: "smooth", block: "start"});
+    $("#felder").scrollIntoView({behavior: "smooth", block: "start"});
   }
 });
 
-$("#spalte").addEventListener("click", (e) => {
+function tagKlick(e) {
   const sprung = e.target.closest("[data-sprung]");
   if (sprung) {
     const neu = gewaehlt + Number(sprung.dataset.sprung);
@@ -1262,9 +1354,11 @@ $("#spalte").addEventListener("click", (e) => {
     melden(n ? `<span class="ok">${n} Feld${n === 1 ? "" : "er"} aus dem Plan gefüllt.</span>`
              : '<span class="warn">War schon ausgefüllt, nichts überschrieben.</span>');
   }
-});
+}
+$("#spalte").addEventListener("click", tagKlick);
+$("#felder").addEventListener("click", tagKlick);
 
-$("#spalte").addEventListener("input", (e) => {
+function tagTippen(e) {
   const el = e.target;
   const t = tage[gewaehlt - 1];
 
@@ -1291,8 +1385,11 @@ $("#spalte").addEventListener("input", (e) => {
   sichern();
 
   if (feld === "art") { nurSpalte(); kalenderZeichnen(); return; }
+  if (el.tagName === "TEXTAREA") hoeheAnpassen(el);
   auffrischen(t);
-});
+}
+$("#spalte").addEventListener("input", tagTippen);
+$("#felder").addEventListener("input", tagTippen);
 
 /** Vorschau, Ausgabe und Kachel nachziehen -- ohne den Fokus zu verlieren. */
 function auffrischen(t) {
@@ -1909,7 +2006,7 @@ $("#ghDiff").addEventListener("click", (e) => {
   }
 });
 
-$("#spalte").addEventListener("change", (e) => {
+$("#felder").addEventListener("change", (e) => {
   if (e.target.matches("input[type=file]")) dateifeldBehandeln(e.target);
 });
 
