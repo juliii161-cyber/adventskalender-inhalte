@@ -1,7 +1,7 @@
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-12-02",
+  "aktualisiert": "2026-12-03",
   "tuerchen": [
     {
       "tag": 1,
@@ -42,7 +42,9 @@
       "tag": 4,
       "titel": "Lesezeichen",
       "art": "versteckt",
-      "mitfinanziert_von": "Mom"
+      "lied_link": "https://open.spotify.com/intl-de/track/40Coe8lqUkFfDjWWrjx9X6?si=4fa76fd62b0042a1",
+      "lied_warum": "Ich bin von Kopf bis Fuß Adhsler! Seit diesem Jahr kann ich das mit ganzer Inbrust sagen und es erklärt vieles. So zum Beispiel, dass es wenig Beständiges gibt in meinem Leben. Die Weißheiten, die ich eben noch gestern in das Buch meines Lebens geschrieben habe, sind heute oft schon rausgerissen und zerknüllt.  Der Fußballverein, die Freunde, Hobbys und Einstellungen: Nichts bleibt für immer. \nGerade wenn die Welt will , dass wir flexibel  und veränderbar sind,  ist es doch schön, wenn man es schafft sich treu zu bleiben. Ich bewundere an dir, dass du das schaffst. Ich find deine Stetigkeit und Treue wirklich krass. Ich finde, das machst du toll. Du behälst deine langen FreundInnenschaften und pflegt sie. Dir sind deine Sachen was wert und du trauerst, wenn sie kaupttgehen. Du hälst an dem fest, für das du dich entschieden hast und wirfst es nicht, weg wenn es schwierig wird. Du ließt Bücher zu Ende, auch wenn sie dich quälen. Dieses Geschenk soll dich dran errinnern, dass das toll ist. Es soll dabei helfen treu zu bleiben. Auch wenn es nur um ein schlechtes Buch geht. (Track ist von einer Band, der ich schon sehr lange die Treue halte)",
+      "hinweis": "Es liegt hinter einem Gerät, dessen Bedienung uns schonmal hochkomplex  schien. Es ist mit Schweiß, Tränen und Leidenschaft gemacht."
     },
     {
       "tag": 5,
