@@ -1,7 +1,7 @@
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-12-04",
+  "aktualisiert": "2026-12-05",
   "tuerchen": [
     {
       "tag": 1,
@@ -44,15 +44,20 @@
       "art": "versteckt",
       "lied_link": "https://open.spotify.com/intl-de/track/40Coe8lqUkFfDjWWrjx9X6?si=4fa76fd62b0042a1",
       "lied_warum": "Ich bin von Kopf bis Fuß Adhsler! Seit diesem Jahr kann ich das mit ganzer Inbrust sagen und es erklärt vieles. So zum Beispiel, dass es wenig Beständiges gibt in meinem Leben. Die Weißheiten, die ich eben noch gestern in das Buch meines Lebens geschrieben habe, sind heute oft schon rausgerissen und zerknüllt.  Der Fußballverein, die Freunde, Hobbys und Einstellungen: Nichts bleibt für immer. \nGerade wenn die Welt will , dass wir flexibel  und veränderbar sind,  ist es doch schön, wenn man es schafft sich treu zu bleiben. Ich bewundere an dir, dass du das schaffst. Ich find deine Stetigkeit und Treue wirklich krass. Ich finde, das machst du toll. Du behälst deine langen FreundInnenschaften und pflegt sie. Dir sind deine Sachen was wert und du trauerst, wenn sie kaupttgehen. Du hälst an dem fest, für das du dich entschieden hast und wirfst es nicht, weg wenn es schwierig wird. Du ließt Bücher zu Ende, auch wenn sie dich quälen. Dieses Geschenk soll dich dran errinnern, dass das toll ist. Es soll dabei helfen treu zu bleiben. Auch wenn es nur um ein schlechtes Buch geht. (Track ist von einer Band, der ich schon sehr lange die Treue halte)",
-      "hinweis": "Es liegt hinter einem Gerät, dessen Bedienung uns schonmal hochkomplex  schien. Es ist mit Schweiß, Tränen und Leidenschaft gemacht."
+      "hinweis": "Es liegt hinter einem Gerät, dessen Bedienung uns schonmal hochkomplex  schien. Es ist mit Schweiß, Tränen und Leidenschaft gemacht.",
+      "mitfinanziert_von": "Mom"
     },
     {
       "tag": 5,
-      "titel": "Mangostreifen",
-      "art": "versteckt",
+      "titel": "Tolle Orangen von der Schillerstraße",
+      "art": "mitbringen",
+      "lied_link": "https://open.spotify.com/track/5HelvHUpgmjB6i91wp0syw?si=V-PNAgd4TKS6AuEe2sAs7Q&utm_source=copy-link&sci=spotify%3Acard-config%3A0lxXb2yrdDEtyd5D5loBIq",
       "lied_warum": "Der heutige Track ist ein Song, der uns zu anfangs unserer Freundschaft verbunden hat. Ich hab ihn dir auch schonmal live vorgespielt. Ich glaub, zu dem Zeitpunkt hatten wir uns erst 4 vier mal gesehen oder so. An dem Tag  hatte ich vorgeschlagen, dass wir uns beim Hörnle treffen. Da waren auch meine Freunde gerade. Wir lagen hinter den Trampolins und du bist irgendwann so nach der Uni um 15.00 Uhr vorbeigekommen. Es war auf jedenfall Karsten und Mira am Start. Ich hatte meine Ukulele dabei und hab dann in die Seiten gehauen. Du hast gemeint, ich spiele den Song zu langsam und ich glaube du hattest recht. In der Zeit haben wir uns berührt, uns manchmal geküsst und uns keine Sorgen gemacht. Als du dann wieder weg warst, hab ich zu meinen Freunden gemeint, dass wir halt gut befreundet sind, du eh andere Leute datest gerade und ich mich einfach wohlfühle.",
       "erinnerung": "Diese Zeit ist vergangen und wir sind heute verbindlicher. Ich bin stabiler, älter und ruhiger geworden und du bist immernoch an meiner Seite. Ich hab gerade nicht so sehr Freunde in meiner Nähe und merke schon, dass von dir Einiges abhängt. Ganz leicht fühlt sich das nun nichtmehr an, dafür aber sicherer. Es wird bestimmt auch mal wieder anders werden für uns. Wenn du deine best Friends in der Nähe hast und ich auch,aber bis dahin genieß ich diese Zeit mit dir! Es ist intensiv, es ist manchmal schwierig aber es ist auch wunderschön!",
-      "text": "was süßes für meine süße. Ess mich, leg dich in die Liege und reise mit mir zum Hörnle 2023."
+      "text": "Leg dich in die Liege und reise mit mir zum Hörnle 2023.",
+      "datum_uebergabe": "die Orangen geb ich dir heute Abend oder morgen früh, mal schaun",
+      "bild_url": "https://juliii161-cyber.github.io/adventskalender-inhalte/bilder/70956.jpg",
+      "titel_sofort": true
     },
     {
       "tag": 6,
@@ -102,6 +107,7 @@
     },
     {
       "tag": 14,
+      "titel": "Puma-Tanga 2",
       "art": "versteckt",
       "mitfinanziert_von": "Mom"
     },
@@ -129,7 +135,10 @@
     {
       "tag": 19,
       "titel": "Ich koche für dich",
-      "art": "mitbringen"
+      "art": "mitbringen",
+      "lied_warum": "Ajoo Kathi! Chips sind locker, leicht und ich bin immer lustvoll am Start. Ich hab mir überlegt dieses Lied von Schmyt dazuzupacken, weil ich damit einen leichten und schönen Abend am Herose mit dir verbinde. Wir haben uns glaube erst ein paar Wochen gesehen, aber haben uns mit meinen Leuten am Herose getroffen. Du bist nachgekommen,  ich hatte die Ukulele dabei und hab versucht das hier verlinkte Lied zu ballern. Du hattest gemeint, ich spiel es zu langsam und ich glaube du hattest recht. Danach lagen wir irwie aufeinander, haben so halb gekuschelt und noch so paar Nachmittagssonnenstrahlen zsm genossen, bevor du wieder los bist. Wir haben uns immer irwie doch wieder gesehen. Manchmal haben wir uns berührt und geküsst und ich hab mir nie Sorgen gemacht.",
+      "text": "yo lass wihnachtsmarkt",
+      "mitfinanziert_von": "Mama Lucia"
     },
     {
       "tag": 20,
