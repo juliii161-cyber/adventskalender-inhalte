@@ -57,6 +57,7 @@
       "text": "Bis du die Orangen bekommst, leg dich in die Liege und reise mit mir zum Hörnle 2023.",
       "datum_uebergabe": "die Orangen geb ich dir heute Abend oder morgen früh, mal schaun",
       "bild_url": "https://juliii161-cyber.github.io/adventskalender-inhalte/bilder/70956.jpg",
+      "mitfinanziert_von": "Mama Lucia",
       "titel_sofort": true
     },
     {
@@ -81,8 +82,9 @@
     },
     {
       "tag": 8,
-      "titel": "Korb reparieren",
-      "art": "mitbringen"
+      "titel": "Der Blutspendenachmittag",
+      "art": "versteckt",
+      "mitfinanziert_von": "Mom"
     },
     {
       "tag": 9,
@@ -91,14 +93,15 @@
     },
     {
       "tag": 10,
-      "titel": "Bademantel altrosa",
+      "titel": "Der Spa-Abend",
       "art": "versteckt",
+      "text": "ja entweder heute oder am sonntag",
       "noch_etwas": "Und da ist noch etwas: Sauna",
       "mitfinanziert_von": "Mom"
     },
     {
       "tag": 11,
-      "titel": "Namen an der Wand",
+      "titel": "Korb reparieren",
       "art": "mitbringen"
     },
     {
@@ -113,14 +116,13 @@
     },
     {
       "tag": 14,
-      "titel": "Puma-Tanga 2",
-      "art": "versteckt",
-      "mitfinanziert_von": "Mom"
+      "titel": "Schmuckhalterung",
+      "art": "versteckt"
     },
     {
       "tag": 15,
-      "titel": "Gedicht",
-      "art": "digital"
+      "titel": "Namen an der Wand",
+      "art": "mitbringen"
     },
     {
       "tag": 16,
@@ -134,17 +136,16 @@
     },
     {
       "tag": 18,
-      "titel": "Weihnachtsmarkt-Date",
-      "art": "digital",
-      "mitfinanziert_von": "Mom"
-    },
-    {
-      "tag": 19,
-      "titel": "Ich koche für dich",
+      "titel": "Jutebeutel mit Wollknäul bemalt",
       "art": "mitbringen",
       "lied_warum": "Ajoo Kathi! Chips sind locker, leicht und ich bin immer lustvoll am Start. Ich hab mir überlegt dieses Lied von Schmyt dazuzupacken, weil ich damit einen leichten und schönen Abend am Herose mit dir verbinde. Wir haben uns glaube erst ein paar Wochen gesehen, aber haben uns mit meinen Leuten am Herose getroffen. Du bist nachgekommen,  ich hatte die Ukulele dabei und hab versucht das hier verlinkte Lied zu ballern. Du hattest gemeint, ich spiel es zu langsam und ich glaube du hattest recht. Danach lagen wir irwie aufeinander, haben so halb gekuschelt und noch so paar Nachmittagssonnenstrahlen zsm genossen, bevor du wieder los bist. Wir haben uns immer irwie doch wieder gesehen. Manchmal haben wir uns berührt und geküsst und ich hab mir nie Sorgen gemacht.",
       "text": "yo lass wihnachtsmarkt",
       "mitfinanziert_von": "Mama Lucia"
+    },
+    {
+      "tag": 19,
+      "titel": "Dein Lied",
+      "art": "digital"
     },
     {
       "tag": 20,
@@ -153,8 +154,9 @@
     },
     {
       "tag": 21,
-      "titel": "Dein Lied",
-      "art": "digital"
+      "titel": "Weihnachtsmarkt-Date",
+      "art": "digital",
+      "mitfinanziert_von": "Mom"
     },
     {
       "tag": 22,
@@ -163,12 +165,12 @@
     },
     {
       "tag": 23,
-      "titel": "Schmuckhalterung",
-      "art": "versteckt"
+      "titel": "Gedicht",
+      "art": "digital"
     },
     {
       "tag": 24,
-      "titel": "Herzschlag-Bild",
+      "titel": "LED-Röhre Installation",
       "art": "mitbringen",
       "noch_etwas": "Und da ist noch etwas: Kunstworkshop"
     }
