@@ -1,7 +1,7 @@
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-12-06",
+  "aktualisiert": "2026-12-07",
   "tuerchen": [
     {
       "tag": 1,
@@ -83,8 +83,13 @@
     {
       "tag": 8,
       "titel": "Der Blutspendenachmittag",
-      "art": "versteckt",
-      "mitfinanziert_von": "Mom"
+      "art": "digital",
+      "lied_link": "https://open.spotify.com/intl-de/track/4WI4N5MpoKkZvqXPlQ05xn?si=bf547df0fa304327",
+      "lied_warum": "Kathi! Ich bin ehrlich: Heute bin ich ziemlich kapitt. Die Ressourcen sind aufgebraucht, die Power ist verpulvert und mein kleiner Bizeps kann die dünnen Ärmchen kaum über die Tastatur hin und herschieben. In dieser Geistesgegenwart erlebe ich mich selber als volkommen nackt. Als ausgeliefert, schutzlos und wahnsinnig verschreckt.  Als ich depressiv war, stand dieses Gefühl die ganze Zeit zwischen und hat unsere Beziehung behindert. Ja, ich lass mir nur ungern in meine Karten schauen. Ich block eher ab, wenn man mir zu Nahe kommt und ich schucke weg, wer sich unerlaubt nähert. Da rauszukommen ist so ein Ding, dass ich nicht weiß, ob ich das jemals ablegen kann. Seitdem ich mit dir bin, hat sich das Muster nicht gelöst. Ich bin wie ein abgestürzter Vogel und schwimme teilweise immernoch ziemlich hilflos im Meer. Auch wenn du in solchen Situationen nicht immer das rettende Ufer für mich sein kannst, dann bist du doch ein solidarischer und liebender Artgenosse, der über mir kreist, mich sieht und mir eine bessere Richtung aufzeigen will. Ich spüre dich, wenn es mir scheiße geht. Ich seh deine Hilfe, ich höre dein Zirpen. Mit jeder meiner Faser versuche ich mich zu raffen, dir zu vertrauen und mich in deine Obhut zu begeben.",
+      "erinnerung": "Liebe Kathi, eigentlich solltest du meinen Eltern sehr dankbar sein. Sie haben es uns ermöglicht, dass ich meine Basis gewechselt habe. Weg von ihnen und hin zu dir. Dass du mich aufgenommen hast, dass du gezirpt und geziept hast, dass du über mir geflogen bist, dass du deine Flügel gegen meine gehauen hast, dich mit mir gefetzt hast und mir in die Federn gepickt hast,  das hat sich gelohnt. Am Ende sitzen wir engumschlossen gemeinsam auf dem Baum und wärmen uns. Du hilfst mir beim Umzug, du hörst mir zu, wenn es mir schlecht gehst und du hälst mich aus, das ist mir einiges wert. Ich frag nach Hilfe, erzähl dir und lass mich aushalten. Ich werd noch ziemlich oft panisch im Meer umherirren und mir schwertun. Aber ich lerne jeden Tag mehr zu vertrauen, dass da ein wunderschöner Vogel auf mich wartet, wenn meine müden Augen das Notebook anstarren und mein kleines Herz nur noch Zuflucht sucht.",
+      "text": "Was geht up, was geht down? Anlässlich deiner drohenden Periode erhälst du von deinem spritzenfernen, ex-drogenabhängigen Freund einen Blutspendenachmittag.  Ich habe tief in meinen Notizen geblickt und dort gefunden, dass du so ein Termin schon lange mal vorhattest und ich wäre down. Ich bin drauf und dran uns nun entweder am 22. Dezember oder am 05. Januar einzubuchen. Danach würde es für uns in die zweistöckige Bäckerei und Konditorei Luckscheiter gehen, wo wir zu Kuchen und Torte den Boden und die Sahne unseres Lebens besprechen. Hol dein schnikes Notizbuch raus, notier dir gleich die Termine und geb mir Bescheid, ob einer geht. Ansonsten ist diese Idee so dick unter der wöchentlichen Planung markiert, dass ich ihn nicht vergesse.",
+      "bild_url": "https://juliii161-cyber.github.io/adventskalender-inhalte/bilder/images.jpg",
+      "titel_sofort": true
     },
     {
       "tag": 9,
