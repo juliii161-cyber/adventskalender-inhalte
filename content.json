@@ -1,7 +1,7 @@
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-12-07",
+  "aktualisiert": "2026-12-08",
   "tuerchen": [
     {
       "tag": 1,
@@ -94,7 +94,11 @@
     {
       "tag": 9,
       "titel": "Emotionale Landkarte (Collage)",
-      "art": "mitbringen"
+      "art": "mitbringen",
+      "lied_warum": "Kathi! Heute stehst du im Mittelpunkt! Die Scheinwerfer gerichtet, das Licht eingestellt und Bühne frei. Untermalt wird dieser Tag von einer Band, die noch cringer ist als Culcha Candela: Es sind die Wise Guys. Hör mal rein!",
+      "erinnerung": "Liebe Kathi, ich wünschte es wäre öfter Kathi-Tag. Dass du öfters das Zentrum bist.",
+      "text": "Heute ist dein Tag, Kathi! Öffnet die Museen und schreit in die Ausstellungen: Kathi hat Geburtstag! Verkündet es auf jeden Poetry-Slam, schreibts in den Thalia-Newsletter und singt aus dem Kulturezernat: Die Kathi hat heute Geburtstag!",
+      "datum_uebergabe": "dein Present bringe ich dir heute irwann rum :)"
     },
     {
       "tag": 10,
@@ -122,7 +126,8 @@
     {
       "tag": 14,
       "titel": "Schmuckhalterung",
-      "art": "versteckt"
+      "art": "versteckt",
+      "mitfinanziert_von": "Mom"
     },
     {
       "tag": 15,
@@ -150,7 +155,10 @@
     {
       "tag": 19,
       "titel": "Dein Lied",
-      "art": "digital"
+      "art": "digital",
+      "lied_warum": "Ajoo Kathi! Chips sind locker, leicht und ich bin immer lustvoll am Start. Ich hab mir überlegt dieses Lied von Schmyt dazuzupacken, weil ich damit einen leichten und schönen Abend am Herose mit dir verbinde. Wir haben uns glaube erst ein paar Wochen gesehen, aber haben uns mit meinen Leuten am Herose getroffen. Du bist nachgekommen,  ich hatte die Ukulele dabei und hab versucht das hier verlinkte Lied zu ballern. Du hattest gemeint, ich spiel es zu langsam und ich glaube du hattest recht. Danach lagen wir irwie aufeinander, haben so halb gekuschelt und noch so paar Nachmittagssonnenstrahlen zsm genossen, bevor du wieder los bist. Wir haben uns immer irwie doch wieder gesehen. Manchmal haben wir uns berührt und geküsst und ich hab mir nie Sorgen gemacht.",
+      "text": "yo lass wihnachtsmarkt",
+      "mitfinanziert_von": "Mama Lucia"
     },
     {
       "tag": 20,
