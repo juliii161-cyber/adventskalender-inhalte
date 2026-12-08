@@ -1,7 +1,7 @@
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-12-08",
+  "aktualisiert": "2026-12-09",
   "tuerchen": [
     {
       "tag": 1,
@@ -94,11 +94,12 @@
     {
       "tag": 9,
       "titel": "Emotionale Landkarte (Collage)",
-      "art": "mitbringen",
+      "art": "digital",
       "lied_warum": "Kathi! Heute stehst du im Mittelpunkt! Die Scheinwerfer gerichtet, das Licht eingestellt und Bühne frei. Untermalt wird dieser Tag von einer Band, die noch cringer ist als Culcha Candela: Es sind die Wise Guys. Hör mal rein!",
-      "erinnerung": "Liebe Kathi, eigentlich sollte jeden Tag Kathi-Tag sein. Eigentlich müssten wir dir ein Format, eine Fernsehsendung oder ein Podcast zur Verfügung stellen, auf dem du die ganze Zeit funkst. Du hast tolle Gags, super gute Takes und bist eine tolle Person.",
-      "text": "Heute ist dein Tag, Kathi! Öffnet die Museen und schreit aus den Ausstellungen: \"Kathi hat Geburtstag!\" Verkündet es auf jeden Poetry-Slam, schreibts in den Thalia-Newsletter und singt aus dem Kulturezernat: \"Die Kathi hat heute Geburtstag!\" Zu diesem Tag wünsch ich dir alles erdenklich Gute, Gottes Segen, viel Sex und eine strahlende Zukunft.",
-      "datum_uebergabe": "dein Present bringe ich dir heute irwann rum :)"
+      "erinnerung": "Kathi! Immer wenn ich daran denke, was ich an dir mag, dann",
+      "text": "Liebe Kathi: Alles gute zu deinem Geburtstag! Ich wünsch dir alles Liebe, viel Sex, tolle FreundInnen,beruflichen Erfolg, weiterhin gute Noten, und weniger Stress! Dieses Bild und das fünf-sekündige Videoschnipsel ist von meinem Geburtstag und ich hab's extra bis zu deinem aufgehoben <3 Auch wenn es maybe cringe war, hab ich dir da zum ersten Mal gesagt, dass ich dich liebe und meine Mum hatte das zufällig aufgenommen.",
+      "bild_url": "https://juliii161-cyber.github.io/adventskalender-inhalte/bilder/92917.jpg",
+      "link": "https://mega.nz/file/QogRnBCZ#QXsBEpd8iuF91qsoskVMwHI8olLpR_IhvRbslXwNayA"
     },
     {
       "tag": 10,
