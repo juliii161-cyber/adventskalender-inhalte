@@ -122,7 +122,8 @@
     {
       "tag": 12,
       "titel": "Mangostreifen",
-      "art": "mitbringen"
+      "art": "mitbringen",
+      "titel_sofort": true
     },
     {
       "tag": 13,
