@@ -1,7 +1,7 @@
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-12-11",
+  "aktualisiert": "2026-12-12",
   "tuerchen": [
     {
       "tag": 1,
@@ -128,7 +128,7 @@
       "lied_link": "https://open.spotify.com/intl-de/track/2soudsJLpOpj2iucEqP8BH?si=e82dbef495d0427b",
       "lied_warum": "Der Raubtierkapitalismus schlägt um uns und manchmal weiß ich nicht, ob ich mitausbeuten oder mich an den Baum ketten soll. Es gibt in der Soziologie die Theorie, dass sich der Kapitalimsus auch in unseren Beziehungen wiederspiegelt. Das muss ich dir ja nicht erzählen, hast du ja auch meine BA gelesen, aber trotzdem will ich kurz drauf eingehen. Eva Illouz behauptet oft, dass Romantik für uns nur noch Konsum, Liebe Selbstverbesserung und schnelle Dates marktförmig geworden sind. Sie sagt zwar nicht, dass früher alles besser war. Aber man merkt, dass ihr was fehlt: Beziehungen, die ein bisschen träge sein dürfen, dafür aber halten. Ich finde diese Ausseinandersetzung ist ein Diskurs wert. Gerade weil die Antilopengang erst vor paar Jahren ein Lied herausgebracht, dass \"Trenn Dich\" hieß und eher ein loses Beziehungskonzept anpries.  (hier ein anderer Song, den du unbeidngt auschecken musst!)",
       "erinnerung": "Kathi! In meinem alten Zimmer in Öpfingen hing ein Poster mit antikapitalistisch leben und kämpfen und irwie konnte ich mir nie groß ein Begriff daraus machen. Ich finde aber, dass wir in unserer Beziehung den Antikapitalismus vollkommen leben. Wir reparieren uns, wir halten uns aus, werfen uns nicht weg. Wir streiten, versuchen und zu verändern, um wieder zu passen und lassen die marktwirtschaftlichen Prinzipien nicht zwischen uns kommen. Dehalb sag ich dir das nun ganz unverfroren: Du bist für mich keine Ware, kein Prozess; Nein, du bist einzigartig und unersetztbar! Nicht weil sich das gut verkaufen lässt, nicht weil ich dadurch besser werde, sondern weil du mir  außerhalb jeder Verwertung einfach unendlich viel wert bist.",
-      "text": "Ich werd deinen Wäschekorb heute fixen und dir heute Abend geben/mitbringen. Davor aber bin ich noch in die diskursiven Wirrungen meines Antikapitalismus abgerutscht, welche du auf der nächsten Seite lesen kannst :)"
+      "text": "Ich werd heute etwas fixen und dir am Abend geben/mitbringen. Davor aber bin ich noch in einer Reperaturlaune in die diskursiven Wirrungen meines Antikapitalismus abgerutscht, welche du auf der nächsten Seite lesen kannst :)"
     },
     {
       "tag": 13,
@@ -154,7 +154,10 @@
     {
       "tag": 17,
       "titel": "Lebkuchenherz „Guter Bua“",
-      "art": "versteckt"
+      "art": "versteckt",
+      "lied_warum": "Ajoo Kathi! Chips sind locker, leicht und ich bin immer lustvoll am Start. Ich hab mir überlegt dieses Lied von Schmyt dazuzupacken, weil ich damit einen leichten und schönen Abend am Herose mit dir verbinde. Wir haben uns glaube erst ein paar Wochen gesehen, aber haben uns mit meinen Leuten am Herose getroffen. Du bist nachgekommen,  ich hatte die Ukulele dabei und hab versucht das hier verlinkte Lied zu ballern. Du hattest gemeint, ich spiel es zu langsam und ich glaube du hattest recht. Danach lagen wir irwie aufeinander, haben so halb gekuschelt und noch so paar Nachmittagssonnenstrahlen zsm genossen, bevor du wieder los bist. Wir haben uns immer irwie doch wieder gesehen. Manchmal haben wir uns berührt und geküsst und ich hab mir nie Sorgen gemacht.",
+      "text": "yo lass wihnachtsmarkt",
+      "mitfinanziert_von": "Mama Lucia"
     },
     {
       "tag": 18,
@@ -186,7 +189,10 @@
     {
       "tag": 22,
       "titel": "Nähauftrag (Hose)",
-      "art": "mitbringen"
+      "art": "mitbringen",
+      "lied_warum": "Ajoo Kathi! Chips sind locker, leicht und ich bin immer lustvoll am Start. Ich hab mir überlegt dieses Lied von Schmyt dazuzupacken, weil ich damit einen leichten und schönen Abend am Herose mit dir verbinde. Wir haben uns glaube erst ein paar Wochen gesehen, aber haben uns mit meinen Leuten am Herose getroffen. Du bist nachgekommen,  ich hatte die Ukulele dabei und hab versucht das hier verlinkte Lied zu ballern. Du hattest gemeint, ich spiel es zu langsam und ich glaube du hattest recht. Danach lagen wir irwie aufeinander, haben so halb gekuschelt und noch so paar Nachmittagssonnenstrahlen zsm genossen, bevor du wieder los bist. Wir haben uns immer irwie doch wieder gesehen. Manchmal haben wir uns berührt und geküsst und ich hab mir nie Sorgen gemacht.",
+      "text": "yo lass wihnachtsmarkt",
+      "mitfinanziert_von": "Mama Lucia"
     },
     {
       "tag": 23,
