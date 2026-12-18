@@ -191,7 +191,15 @@
     {
       "tag": 18,
       "titel": "Kopfhörer",
-      "art": "versteckt"
+      "art": "mitbringen",
+      "text": "Kathi! Heute ist in deinem Adventskalender ein fantastischer Deal: Ich verkauf deine alten Köpfhörer, du bekommst die Kohle und dazu noch neue Kopfhörer von mir! Es sind die Anker Soundcore P31i.  Die habe ich zu einem absoluten Spottpreis im Outlet geschossen. Sie liegen in den meisten Testberichten sogar noch über meinen Kopfhörern. Ich wusste leider überhaupt nicht, welche Farbe du wohl willst und hab nun auf weiß gegambelt. Sollte das nicht passen, kümmer ich mich drum, dass du andere bekommst :)",
+      "mitfinanziert_von": [
+        {
+          "name": "Mama Lucia (schreib ihr gerne ne Nachricht)",
+          "bild_url": "https://juliii161-cyber.github.io/adventskalender-inhalte/bilder/p10504201.jpg"
+        }
+      ],
+      "titel_sofort": true
     },
     {
       "tag": 19,
