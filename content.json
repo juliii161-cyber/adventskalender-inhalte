@@ -1,7 +1,7 @@
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-12-19",
+  "aktualisiert": "2026-12-20",
   "tuerchen": [
     {
       "tag": 1,
@@ -229,11 +229,11 @@
     },
     {
       "tag": 21,
-      "titel": "Dein Lied",
+      "titel": "Zweite Powerbank",
       "art": "digital",
-      "lied_warum": "Ajoo Kathi! Chips sind locker, leicht und ich bin immer lustvoll am Start. Ich hab mir überlegt dieses Lied von Schmyt dazuzupacken, weil ich damit einen leichten und schönen Abend am Herose mit dir verbinde. Wir haben uns glaube erst ein paar Wochen gesehen, aber haben uns mit meinen Leuten am Herose getroffen. Du bist nachgekommen,  ich hatte die Ukulele dabei und hab versucht das hier verlinkte Lied zu ballern. Du hattest gemeint, ich spiel es zu langsam und ich glaube du hattest recht. Danach lagen wir irwie aufeinander, haben so halb gekuschelt und noch so paar Nachmittagssonnenstrahlen zsm genossen, bevor du wieder los bist. Wir haben uns immer irwie doch wieder gesehen. Manchmal haben wir uns berührt und geküsst und ich hab mir nie Sorgen gemacht.",
-      "text": "yo lass wihnachtsmarkt",
-      "mitfinanziert_von": "Mama Lucia"
+      "lied_link": "https://open.spotify.com/intl-de/track/2WhSeEawdrxjXelXpWdpzr?si=cc14e76c0d984ef8",
+      "lied_warum": "Kathi! Kennst du das, wenn man ein Lied solange gut fand, dassman es ziemlich überhört hat und es nun garnichtmehr anmachen kann? Das ist das heutige Lied. Jedesmal, wenn wir alle bei Karsten waren, es laut und schön war, hab ich mich mit ihm noch ins dunkle Wohnzimmer gechillt und traurige Musik gemacht. Das Lied kam aber auch bei Lunas Hochzeit vor, als wir nach einer langen und schwierigen Zeit wieder zueinander gefunden haben und einen schönen Abend hatten. Gerade haben wir wieder eine wunderschöne Zeit und sind uns sehr nahe. Ich hoffe, dass wir zukünftig darauf zurückblicken können und sehen können, wie schön es doch im Dezember 2026 mit uns war. Traurige Musik gehört zu einem guten Abend und schwierige Phasen sind Teil unserer schönen Beziehung. Ich hab dich sehr lieb und ich hoffe, dass du das nicht vergisst, auch wenn es mal nicht so aussieht.",
+      "text": "Kathi! Was ist besser als eine Powerbank? Richtig! Zwei! Ich hab dir daher die zweite Powerbank verpackt und bringe sie dir mit deinem gestrigen Geschenk an Weihnachten mit :)"
     },
     {
       "tag": 22,
@@ -245,8 +245,11 @@
     },
     {
       "tag": 23,
-      "titel": "Gedicht",
-      "art": "digital"
+      "titel": "Dein Lied",
+      "art": "digital",
+      "lied_warum": "Ajoo Kathi! Chips sind locker, leicht und ich bin immer lustvoll am Start. Ich hab mir überlegt dieses Lied von Schmyt dazuzupacken, weil ich damit einen leichten und schönen Abend am Herose mit dir verbinde. Wir haben uns glaube erst ein paar Wochen gesehen, aber haben uns mit meinen Leuten am Herose getroffen. Du bist nachgekommen,  ich hatte die Ukulele dabei und hab versucht das hier verlinkte Lied zu ballern. Du hattest gemeint, ich spiel es zu langsam und ich glaube du hattest recht. Danach lagen wir irwie aufeinander, haben so halb gekuschelt und noch so paar Nachmittagssonnenstrahlen zsm genossen, bevor du wieder los bist. Wir haben uns immer irwie doch wieder gesehen. Manchmal haben wir uns berührt und geküsst und ich hab mir nie Sorgen gemacht.",
+      "text": "yo lass wihnachtsmarkt",
+      "mitfinanziert_von": "Mama Lucia"
     },
     {
       "tag": 24,
