@@ -256,12 +256,14 @@
     {
       "tag": 23,
       "titel": "Dieses Türchen wird nachgereicht",
-      "art": "digital"
+      "art": "digital",
+      "titel_sofort": true
     },
     {
       "tag": 24,
       "titel": "Dieses Türchen wird nachgereicht",
-      "art": "mitbringen"
+      "art": "mitbringen",
+      "titel_sofort": true
     }
   ]
 }
