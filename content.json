@@ -1,7 +1,7 @@
 {
   "_hinweis_fuer_julian": "Mit der Tuerchen-Werkstatt erstellt.",
   "version": 1,
-  "aktualisiert": "2026-12-21",
+  "aktualisiert": "2026-12-23",
   "tuerchen": [
     {
       "tag": 1,
@@ -250,21 +250,18 @@
       "erinnerung": "Kathi! Wenn ich mich manchmal so anseh, mit den Haaren, der Kleidung und dem Lebenslauf, denk ich mir manchmal, dass ich doch schon echt viel hinter mir hab. Und ich finde schon, dass das stimmt. Diese paar Schulwechsel, diese zwei Kliniken, die vielen Diagnosen, das geht nicht spurlos vorbei. Aber doch sind dann manchmal Leute erstaunt, wenn ich erzähle, dass du so meine erste richtige Freundin bist. Und ich bin auch erstaunt. Ich meine, ich hab mit 16 gekifft, aber erst mit 21 zum ersten Mal Sex gehabt. Ich habe zwar paar Leute gedatet, aber doch hatte ich bisher nur so Kinderbeziehungen, bei dem Handchenhalten das höchste der Gefühle war. Oder ich hatte ungesunde Sachen, die ich am besten vergessen will. Bei diesem Loveshit war ich immer desperate. Vielleicht hatte ich immer zuviel Angst, vielleicht habe ich aber auch einfach nur auf die richtige Person gewartet. Eine Person, bei dernich in meinem Tempo, ganz entspannt, mein Herz verlieren kann. Kathi! Zwischendurch dachte ich in dieser ganzen Datinglore, dass es nicht soviel Unterschied zwischen einer FreundInnnenschaft und einer Beziheung gibt und jetzt verlier ich mein Herz an dich. Ich seh das zwar immernoch ähnlich, aber das was wir haben, das ist soviel Freundschaft, soviel Beziehung, soviel Schönes, wie ich es noch nie gespürt habe.Ich hab wirklich noch nie so gut Zeit mit einer anderen Person ausgehalten, wie mit dir. Du bist die Sehnsucht, als ich depressiv im Falkenkeller gehangen habe und mich gefragt hab, ob ich jemals eine Beziheung haben werde. Du bist die übersteigerte Hoffnung auf ein besseres Leben, die ich immer besser in den Griff bekomme. Du bist weder auf einem Podest, noch steh ich über dir. Du bist schön wie die Wolken am Abend.",
       "text": "Kathi! Heute schenk ich mir was: Nämlich Zeit. Ich versuch wieder bisschen auf mich zu achten, meine Kräfte zu bündeln und fit zu sein für die anstrengenden Tage nun :) Wenn man das so sieht, schenke ich dir eine gesunde Version meiner selbst. Wenn das mal nix ist, weiß ich auch nicht :D",
       "bild_url": "https://juliii161-cyber.github.io/adventskalender-inhalte/bilder/93655.jpg",
+      "mitfinanziert_von": "Mama Lucia",
       "titel_sofort": true
     },
     {
       "tag": 23,
-      "titel": "Dein Lied",
-      "art": "digital",
-      "lied_warum": "Ajoo Kathi! Chips sind locker, leicht und ich bin immer lustvoll am Start. Ich hab mir überlegt dieses Lied von Schmyt dazuzupacken, weil ich damit einen leichten und schönen Abend am Herose mit dir verbinde. Wir haben uns glaube erst ein paar Wochen gesehen, aber haben uns mit meinen Leuten am Herose getroffen. Du bist nachgekommen,  ich hatte die Ukulele dabei und hab versucht das hier verlinkte Lied zu ballern. Du hattest gemeint, ich spiel es zu langsam und ich glaube du hattest recht. Danach lagen wir irwie aufeinander, haben so halb gekuschelt und noch so paar Nachmittagssonnenstrahlen zsm genossen, bevor du wieder los bist. Wir haben uns immer irwie doch wieder gesehen. Manchmal haben wir uns berührt und geküsst und ich hab mir nie Sorgen gemacht.",
-      "text": "yo lass wihnachtsmarkt",
-      "mitfinanziert_von": "Mama Lucia"
+      "titel": "Dieses Türchen wird nachgereicht",
+      "art": "digital"
     },
     {
       "tag": 24,
-      "titel": "Kurzgeschichte",
-      "art": "mitbringen",
-      "noch_etwas": "Und da ist noch etwas: Kunstworkshop"
+      "titel": "Dieses Türchen wird nachgereicht",
+      "art": "mitbringen"
     }
   ]
 }
